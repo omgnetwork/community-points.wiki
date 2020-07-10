@@ -9,7 +9,8 @@ You should use this guide if you need to accomplish one of the following goals:
 
 #### Prerequisites
 
-1. [Chrome](https://www.google.com/chrome/?brand=CHBD) browser.
+1. Chrome-based browser.
+2. [Metamask](https://metamask.io/download.html) wallet extension.
 3. Basic understanding of Ethereum blockchain.
 
 #### Metamask Setup
