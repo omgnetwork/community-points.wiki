@@ -6,12 +6,10 @@ You should use this guide if you need to accomplish one of the following goals:
 - Receive RCP tokens on the OMG Network.
 - View the balance of your RCP tokens on the OMG Network in your browser.
 - View the history of RCP transactions.
-- Burn RCP tokens in your browser.
 
 #### Prerequisites
 
 1. [Chrome](https://www.google.com/chrome/?brand=CHBD) browser.
-2. [Metamask](https://metamask.io/download.html) wallet extension.
 3. Basic understanding of Ethereum blockchain.
 
 #### Metamask Setup
