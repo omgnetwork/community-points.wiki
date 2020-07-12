@@ -1,19 +1,21 @@
 *By the end of the guide you should know how to make Reddit Community Points (RCP) transaction using a Chrome-based extension.*
 
-#### Goals
+### Goals
 
 You should use this guide if you need to accomplish one of the following goals:
 - Receive RCP tokens on the OMG Network.
 - View the balance of your RCP tokens on the OMG Network in your browser.
 - View the history of RCP transactions.
 
-#### Prerequisites
+### Prerequisites
 
 1. Chrome-based browser.
 2. [Metamask](https://metamask.io/download.html) wallet extension.
 3. Basic understanding of Ethereum blockchain.
 
-#### Metamask Setup
+### Metamask Setup
+
+> Should we move to a separate guide on the dev portal?
 
 Metamask is an Ethereum wallet that can hold ETH and different ERC20 tokens. It is required to interact with the OMG Network's solution for Reddit Community Points.
 
@@ -33,7 +35,7 @@ As a result, you can finally access your first Ethereum wallet.
 
 ![](https://i.imgur.com/Gl1wuvA.png)
 
-#### Reddit Wallet Setup
+### Reddit Wallet Setup
 
 Before you can interact with RCP tokens, you need to install a Reddit Wallet Client that will allow making transactions on the OMG Network.
 
@@ -52,7 +54,7 @@ If everything is successful, you will see a new extension in your browser.
 
 ![](https://i.imgur.com/5WjEfHo.png)
 
-#### RCP Transfers
+### RCP Transfers
 
 To send RCP tokens, open a subreddit that supports Reddit Community Points. For this particular demo, the supported subreddits include: `omise_go`. If a selected subreddit doesn't support RCP, you will see the following message:
 
@@ -67,7 +69,6 @@ When you open the Reddit Wallet Client the first time, you'll be prompted to con
 After establishing the connection, you'll see the following application:
 
 ![](https://i.imgur.com/UUnYT7S.png)
-
 
 To send the RCP tokens, fill the amount and the recipient's Reddit username (linked to their Ethereum address), and click `Transfer` as follows:
 
