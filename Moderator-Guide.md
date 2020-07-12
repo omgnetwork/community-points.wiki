@@ -1,4 +1,4 @@
-*By the end of the guide you should know how to mint (generate) ERC20 tokens for your subreddit community.
+*By the end of the guide you should know how to issue, distribute, and burn tokens that represent your subreddit community.
 
 ### Goals
 
