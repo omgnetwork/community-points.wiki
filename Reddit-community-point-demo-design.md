@@ -1,18 +1,27 @@
 # Design
 
 ## High level introduction
-This design is based on the feature set of current OMG network V1 and build upon that. A high level description of how we do reddit community point in here is that subreddit owner would mint the subreddit point on the root chain (Layer 1) and then deposit that into OMG network (Layer 2). Reddit users could bring the Karma token to claim the subreddit point. The reddit/subreddit server would calculate the claiming rate according to the distribution rate of each round and provide the OMG network transaction (unsigned) to the user. Both user and the subreddit owner would sign the transaction afterward and submit it to OMG network.
+This design is based on the feature set of current OMG network V1 and build upon that. A high level description of how we do reddit community point in here is that subreddit owner would trigger the minting of the subreddit point on the root chain (Layer 1) via distribution contract and then deposit that into OMG network (Layer 2). Reddit users could bring the Karma token (ERC20) to claim the subreddit point. The reddit/subreddit server would calculate the claiming rate according to the distribution rate of each round and provide the OMG network transaction (unsigned) to the user. Both user and the subreddit owner would sign the transaction afterward and submit it to OMG network.
 
 ## Actors
-- Reddit
-- Reddit users
-- Subreddit owner
+- Reddit: this should have an ethereum address that represents the Reddit itself. It is responsible in minting and distribute Karma tokens to the users in Plasma.
+- Reddit users: this are the users on the reddit. Each of them should have an ethereum address. They will use the private key of the address to sign both root chain and Plasma transactions.
+- Subreddit owner: this is a representative of the owner of the subreddit. It should be responsible on moving the distribution to next round on the root chain and mint the monthly subscription point.
 
 ## Servers/Services
 - Reddit Server
 - OMG network:
   - child chain
   - watcher/watcher-info
+
+Reddit server is responsible for the followings:
+1. Handle "claim" transaction in Plasma. It should generate the correct atomic swap transaction that acts as a "claim" transaction with the distribution rate of the Karma token provide by the user to claim.
+1. Handle "subscribe" transaction in Plasma. It should generate the correct atomic swap transaction that acts as the "subscribe" transaction.
+1. Act as "gas station" of the OMG network. Provide the fee input for the reddit users.
+
+In this demo we are simplifying things so we treat all above responsibility into a single service. It could, however, be separated to different services if needed.
+
+To read more on the OMG network services please check our documentation: https://docs.omg.network
 
 ## Contracts
 
