@@ -1,3 +1,19 @@
+# Design
+
+## High level introduction
+This design is based on the feature set of current OMG network V1 and build upon that. A high level description of how we do reddit community point in here is that subreddit owner would mint the subreddit point on the root chain (Layer 1) and then deposit that into OMG network (Layer 2). Reddit users could bring the Karma token to claim the subreddit point. The reddit/subreddit server would calculate the claiming rate according to the distribution rate of each round and provide the OMG network transaction (unsigned) to the user. Both user and the subreddit owner would sign the transaction afterward and submit it to OMG network.
+
+## Actors
+- Reddit
+- Reddit users
+- Subreddit owner
+
+## Servers/Services
+- Reddit Server
+- OMG network:
+  - child chain
+  - watcher/watcher-info
+
 ## Contracts
 
 In our design for the demo, we are going to have the following contracts:
