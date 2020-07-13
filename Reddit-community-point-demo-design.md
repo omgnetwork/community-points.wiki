@@ -49,4 +49,4 @@ This simplify the timing issue on Layer 1 and Layer 2. Also, this enable the pos
 
 ## User Flow
 
-![Reddit community point user flow](https://imgur.com/NTjmbnl)
+![Reddit community point user flow](https://i.imgur.com/NTjmbnl.jpg)
