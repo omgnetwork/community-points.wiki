@@ -46,3 +46,7 @@ This is a representative of Karma. It is an ERC20 token that can be distributed 
 Instead of having a expiration date on each subscription, we use a simpler design where there would be subscription token representing the subscription status of a certain time period. For instance, there can be a subscription token representing the subscription of January 2020. Proof of ownership of the token shows the subscription status.
 
 This simplify the timing issue on Layer 1 and Layer 2. Also, this enable the possibility of using an ERC20 token to represent subscription and do it on our current OMG network.
+
+## User Flow
+
+![Reddit community point user flow](https://imgur.com/NTjmbnl)
