@@ -3,6 +3,7 @@
 In our design for the demo, we are going to have the following contracts:
 - Distribution
 - Subreddit Point
+- Karma token
 - Subscription Token
 
 ### Distribution contract
@@ -12,6 +13,9 @@ For each round, we would record the `baseSupply` and `availablePoints`. `baseSup
 
 ### Subreddit Point
 This is an ERC20 contract for the subreddit point. It should enable the `Distribution contract` to mint the point on each round.
+
+### Karma Token
+This is a representative of Karma. It is an ERC20 token that can be distributed by Reddit to users on OMG network. Users can use the received Karma to create "Claim" transaction to receive subreddit point.
 
 ### Subscription Token
 Instead of having a expiration date on each subscription, we use a simpler design where there would be subscription token representing the subscription status of a certain time period. For instance, there can be a subscription token representing the subscription of January 2020. Proof of ownership of the token shows the subscription status.
