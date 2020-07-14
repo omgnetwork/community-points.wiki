@@ -50,3 +50,21 @@ This simplify the timing issue on Layer 1 and Layer 2. Also, this enable the pos
 ## User Flow
 
 ![Reddit community point user flow](https://i.imgur.com/NTjmbnl.jpg)
+
+#### Initiate next distribution round
+
+This flow would be initiated by the subreddit owner. It should call the `Distribution` contract to start the next round. Inside the `Distribution` contract, it will auto call the `SubredditPoint` contract to mint the token according to the total available points of next round.
+
+#### Distribute Karma to user
+
+Reddit should from time to time (or on demand) mint Karma token (ERC20) on the root chain and deposit it to the OMG network. Reddit should send the karma to the reddit users according to their activities on reddit.
+
+#### User Claiming subreddit point
+
+With the Karma given by the reddit, user can ask for an atomic swap transaction as the claim of the subreddit point. The server generating the transaction would provide the transaction with the subreddit points according to the percentage of the amount Karma and the total Karma of the distribution round.
+
+After the transaction is generated, both the user and reddit (server) would sign the transaction then submit it to the OMG network.
+
+#### User subscribes to a periodical (eg. monthly) subscription
+
+Subreddit owner would deploy and mint the subscription token contract every certain period. After that, the subscription token would be deposit to OMG network. For user to subscribe, the user can ask for an atomic swap transaction that swap the subreddit point to the subscription token.
