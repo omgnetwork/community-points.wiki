@@ -29,7 +29,46 @@ c. Summary
 
 ### 1.2 Glossary / Terminology
 
+OPE - OMG Points Engine.
+
+Points system - a general term for a particular points, rewards, or tipping system.
+
+OMG Network - a Layer 2 scaling solution for the Ethereum network.
+
+Rootchain - the Ethereum network.
+
+Childchain - the OMG Network.
+
+Plasma - the name of a scaling solution of the OMG Network.
+
+Smart contract - a self-executing contract that is running on a blockchain network, such as Ethereum.
+
+Mint/minting - an event of issuing/creating new tokens on the Ethereum network.
+
+Burn/burning - an event of eliminating existing tokens out of circulation on the Ethereum network.
+
 ### 1.3 Product Requirements
+
+#### Goals
+
+The main goal of the product is to give enterprise projects and software companies a means to create scalable points and rewards systems on the Ethereum network, the second largest blockchain in the industry. Due to technical limitations, the current implementation of Ethereum cannot handle the required load of the modern applications, thus a corresponding scaling solution should be introduced.
+
+The OMG Network fixes this problem with a free browser extension that users can interact with to send tokens to each other. The extension offers an intuitive wallet client that performs the core functionality of making transactions for a particular points system (e.g. [Community Points by Reddit](https://www.reddit.com/community-points)).
+
+#### User Personas
+
+1. Customers/community members (e.g. subreddit community) - participants of a given service, network, website, portal, app, or forum who want to receive rewards, prizes, or discounts to stay more engaged.
+2. Moderator or admin (e.g. subreddit moderator) - a person(s) who creates rules, coordinates users' activity, helps to solve problems within a particular service.
+3. Management team (e.g. Reddit Community Points team) - a group of people who manage technical and operational requirements for a given points system.
+
+#### User Stories
+
+1. As a user, I can send tokens to another user via OMG Network in my browser while staying on the website (e.g. Reddit).
+2. As a user, I can see the balance of my tokens in the browser while staying on the website.
+3. As a moderator, I can mint, distribute, and burn tokens.
+4. As a management team, I can absorb transaction fees for users.
+5. As a management team, I'm sure that my production service can run on the MG Network with an expected load.
+6. As a management team, I can understand how much work is left to ship a product into production on the OMG Network.
 
 ### 1.4 Functional Requirements
 
