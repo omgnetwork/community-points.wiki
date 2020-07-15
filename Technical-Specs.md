@@ -107,6 +107,10 @@ d. Alerting plan and tools
 
 ### 3.1 Third-party services and platforms considerations
 
+a. CurveGrid MultiBaas
+
+b. Ethereum node
+
 ### 3.2 Cost analysis
 
 a. What is the cost to run the solution per day/month?
@@ -115,9 +119,11 @@ b. What does it cost to roll out the product?
 
 ### 3.3 Security considerations
 
-a. What are the potential threats?
+a. What are the potential threats and liabilities?
 
 b. How will they be mitigated?
+
+c. How to rollback services under byzantine conditions?
 
 ### 3.4 Support considerations
 
@@ -155,7 +161,7 @@ b. Tools to capture and measure metrics
 - Contracts Audits
 - HSM
 
-### 5.2 Other resources
+### 5.3 Other resources
 
 - Load Test Results
 - FAQ
