@@ -23,22 +23,22 @@ _Project tracker_: [Github project board](https://github.com/omgnetwork/communit
 
 The main goal of the product is to give enterprise projects and software companies a means to create scalable points and rewards systems on the Ethereum network, the second largest blockchain in the industry. Due to technical limitations, the current implementation of Ethereum cannot handle the required load of the modern applications, thus a corresponding scaling solution should be introduced.
 
-OMG: Points Engine is a working proof of concept application that utilizes OMG Network as a trustless, high throughput settlement rail for community points transaction. The full demonstration consists of a working application and this document which contain details on how special mint, burn and subscription transactions can be implemented on the network. We demonstrate a full picture of how end users can have true ownership of community points and transact them in a manner that is fast, fee-less, trustless and usable. All with the security guarantee offered by Ethereum blockchain.
+OMG: Points Engine is a working proof of concept application that utilizes OMG Network as a trustless, high throughput settlement rail for community points transaction. The full demonstration consists of a working application and this document which contains details on how special mint, burn, and subscription transactions can be implemented on the network. We demonstrate a full picture of how end users can have true ownership of community points and transact them in a manner that is fast, fee-less, trustless, and usable. All with the security guarantee offered by Ethereum blockchain.
 
-The demo application have 3 different components:
+The demo application has 3 different components:
 1. Points Wallet: a chrome plugin that simulates client application that demonstrates web2.0 usability
 2. Points Server: a fee relayer server that absorbs transaction fees for users
 3. HSM Wallet: a hardware security module signer that safely sign transactions for users.
 
-Not included in the demo is the design blueprint for a complete implementation, smart contracts and special transaction types.
+Not included in the demo is the design blueprint for a complete implementation, smart contracts, and special transaction types.
 
-Note: this is an abstract overview of OMG Point Engine that can be utilized for multiple different purposes, however for demonstration purpose, the application and designs here are made with Reddit integration in mind.
+Note: this is an abstract overview of the OMG Point Engine that can be utilized for multiple use cases, however for demonstration purposes, the application and designs here are made with Reddit integration in mind.
 
 ### 1.2 Glossary / Terminology
 
 OPE - OMG Points Engine.
 
-Points system - a general term for a particular points, rewards, or tipping system.
+Points system - a general term for particular points, rewards, or tipping system.
 
 OMG Network - a Layer 2 scaling solution for the Ethereum network.
 
@@ -58,7 +58,7 @@ Karma -
 
 Burn/burning - an event of eliminating existing tokens out of circulation on the Ethereum network.
 
-Fee Relay - a method to allow for a third party wallet application to absorb transaction fee for an end user.
+Fee Relay - a method to allow for a third party wallet application to absorb transaction fee for an end-user.
 
 ### 1.3 Product Requirements
 
@@ -91,26 +91,25 @@ The proposed solution must simulate the following transaction types made over 5 
 
 - 100,000 transfers
 
-
 #### Decentralization
 
-The proposed solution minimizes dependency on a third-party service provider and Demonstrate ability to recover from single point of failure.
+The proposed solution minimizes dependency on a third-party service provider and demonstrates the ability to recover from a single point of failure.
 
 #### Usability
 
-the proposed solution fulfills the following usability criteria:
+The proposed solution fulfills the following usability criteria:
 
-- users can view their current balance and transaction history
+- Users can view their current balance and transaction history
 
-- transactions can be settled in seconds
+- Transactions can be settled in seconds
 
-- transactions are free for end users
+- Transactions are free for end-users
 
 #### Interoperability
 
 the proposed solution fulfills the following interoperability criteria:
 
-- offers set of extensible APIs for third party to build services on top in a permission-less fashion
+- Offers a set of extensible APIs for a third-party to build services on top in a permission-less fashion
 
 - APIs offer interoperability with 3rd party wallet providers such as Metamask
 
@@ -118,11 +117,11 @@ the proposed solution fulfills the following interoperability criteria:
 
 - offers a simple JavaScript client library
 
-- the full solution is built together with third party application provider.
+- the full solution is built together with a third-party application provider.
 
 #### Security
 
-the proposed solution fulfills the following security criteria:
+The proposed solution fulfills the following security criteria:
 
 - users maintain self-custody of private keys and maintain full ownership of funds
 
@@ -151,23 +150,67 @@ a. descriptions
 
 b. Swimlane diagrams
 
-
 ### 2.2.2 Server
 
 a. API 
 
 ### 2.2.3 Client
 
-a. User requirements
+#### Views
 
-b. UI/UX
+_Main View_
 
-c. Mockups with descriptions
+The main view displays the name of the points page (e.g. subreddit), the wallet address, and the current balance of the token that represents this particular points system. A user should be able to copy the address by selecting it or clicking the copy button near the address.
 
-d. Platform Consideration
+Additionally, the view contains `Transfer` and `History` tabs that represent corresponding data or actions. By default, a selected tab is set to `Transfer`.
 
-e. Errors and issues
+_Transfer View_
 
+Each user should be able to transfer funds to another user. One should put an amount and a recipient address that can represent a username (e.g. subreddit account name) or an Ethereum address, and confirm the transaction with a `Transfer` button. The username should be searchable.
+
+_History View_
+
+The History View contains a list of transaction history for a token that represents a defined points system, in which the user is currently located (e.g. r/omise_go subreddit).
+
+Each transaction item includes:
+- An icon that represents sending or receiving of funds
+- `Sent` or `Received` message for a corresponding transaction type
+- Transaction status: `Pending` or `Confirmed`
+- A wallet address of recipient or sender (depending on transaction type)
+- The amount and token symbol
+- The amount in USD (or another local currency)
+- A copy button that copies recipient or sender (depending on transaction type)
+
+Also, each item should be clickable and refer to a blockchain explorer of the network used during a transaction (Rinkeby, Ropsten, or Mainnet). If history becomes too long, a user should see only the first few items, and retrieve the rest by clicking on `Load more` button. 
+
+_Notification Views_
+
+An extension should notify users in the following scenarios:
+- When an extension is loading
+- When a user is located on unsupported points page (e.g. subreddit)
+- When a user doesn't have a Metamask extension
+- When a user is not logged in with the Metamask extension
+- When user’s Metamask is connected to the wrong network (e.g. Ropsten, instead of Mainnet)
+
+#### Mockups
+
+_Main & Transfer Views_
+
+![](https://i.imgur.com/bxhsPar.png)
+
+_History View_
+
+![](https://i.imgur.com/7pgd8Db.png)
+
+_Notification Views_
+
+![](https://i.imgur.com/Zyp1ng8.png)
+
+#### Platform Consideration
+
+The browser is currently tested on Chrome and Brave browsers, however other Chromium-based browsers might work.
+
+#### Errors and issues
 
 ## 3. Further Considerations
 
