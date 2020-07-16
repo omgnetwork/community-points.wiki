@@ -81,6 +81,61 @@ The OMG Network fixes this problem with a free browser extension that users can 
 
 ### 1.4 Functional Requirements
 
+#### Scaling
+
+The proposed solution must simulate the following transaction types made over 5 days period:
+
+- 100,000 point claims (minting & distributing points)
+
+- 25,000 subscriptions
+
+- 75,000 one-off points burning
+
+- 100,000 transfers
+
+
+#### Decentralization
+
+The proposed solution minimizes dependency on a third-party service provider and Demonstrate ability to recover from single point of failure.
+
+#### Usability
+
+the proposed solution fulfills the following usability criteria:
+
+- users can view their current balance and transaction history
+
+- transactions can be settled in seconds
+
+- transactions are free for end users
+
+#### Interoperability
+
+the proposed solution fulfills the following interoperability criteria:
+
+- offers set of extensible APIs for third party to build services on top in a permission-less fashion
+
+- APIs offer interoperability with 3rd party wallet providers such as Metamask
+
+- APIs are fully documented
+
+- offers a simple JavaScript client library
+
+- the full solution is built together with third party application provider.
+
+#### Security
+
+the proposed solution fulfills the following security criteria:
+
+- users maintain self-custody of private keys and maintain full ownership of funds
+
+- users may recover their points in an event of a system failure
+
+- invalid transactions within the system can be challenged
+
+- 2 public and independent audits of smart contracts are available for reference
+
+- compatibility with public cloud Hardware Security Module via third party APIs.
+
 ### 1.5 Non-goals
 
 ### 1.6 Assumptions
