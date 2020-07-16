@@ -27,6 +27,13 @@ b. Value Proposition
 
 c. Summary
 
+OMG: Community Points Engine is a working proof of concept application that utilizes OMG Network as a trustless, high throughput settlement rail for community points transaction. The full demonstration consists of a working application and this document which contain details on how special mint, burn and subscription transactions can be implemented on the network. We demonstrate a full picture of how end users can have true ownership of community points and transact them in a manner that is fast, fee-less, trustless and usable. All with the security guarantee offered by Ethereum blockchain.
+
+The demo application have 3 different components:
+1. Points Wallet: a chrome plugin that simulates client application that demonstrates web2.0 usability
+2. Points Server: a gas relayer server that absorbs transaction fees for users
+3. HSM Wallet: a hardware security module signer that safely sign transactions for users.
+
 ### 1.2 Glossary / Terminology
 
 OPE - OMG Points Engine.
@@ -46,6 +53,8 @@ Smart contract - a self-executing contract that is running on a blockchain ne
 Mint/minting - an event of issuing/creating new tokens on the Ethereum network.
 
 Burn/burning - an event of eliminating existing tokens out of circulation on the Ethereum network.
+
+Fee Relay - a method to allow for a third party wallet application to absorb transaction fee for an end user.
 
 ### 1.3 Product Requirements
 
