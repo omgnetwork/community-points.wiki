@@ -23,7 +23,7 @@ _Project tracker_: [Github project board](https://github.com/omgnetwork/communit
 
 The main goal of the product is to give enterprise projects and software companies a means to create scalable points and rewards systems on the Ethereum network, the second largest blockchain in the industry. Due to technical limitations, the current implementation of Ethereum cannot handle the required load of the modern applications, thus a corresponding scaling solution should be introduced.
 
-OMG: Points Engine is a working proof of concept application that utilizes OMG Network as a trustless, high throughput settlement rail for community points transaction. The full demonstration consists of a working application and this document which contains details on how special mint, burn, and subscription transactions can be implemented on the network. We demonstrate a full picture of how end users can have true ownership of community points and transact them in a manner that is fast, fee-less, trustless, and usable. All with the security guarantee offered by Ethereum blockchain.
+OMG Points Engine is a working proof of concept application that utilizes OMG Network as a trustless, high throughput settlement rail for community points transaction. The full demonstration consists of a working application and this document which contains details on how special mint, burn, and subscription transactions can be implemented on the network. We demonstrate a full picture of how end users can have true ownership of community points and transact them in a manner that is fast, fee-less, trustless, and usable. All with the security guarantee offered by Ethereum blockchain.
 
 The demo application has 3 different components:
 1. Points Wallet: a chrome plugin that simulates client application that demonstrates web2.0 usability
@@ -53,8 +53,6 @@ Smart contract - a self-executing contract that is running on a blockchain ne
 Mint/minting - an event of issuing/creating new tokens on the Ethereum network.
 
 Karma -
-
-
 
 Burn/burning - an event of eliminating existing tokens out of circulation on the Ethereum network.
 
@@ -107,7 +105,7 @@ The proposed solution fulfills the following usability criteria:
 
 #### Interoperability
 
-the proposed solution fulfills the following interoperability criteria:
+The proposed solution fulfills the following interoperability criteria:
 
 - Offers a set of extensible APIs for a third-party to build services on top in a permission-less fashion
 
@@ -115,23 +113,23 @@ the proposed solution fulfills the following interoperability criteria:
 
 - APIs are fully documented
 
-- offers a simple JavaScript client library
+- Offers a simple JavaScript client library
 
-- the full solution is built together with a third-party application provider.
+- The full solution is built together with a third-party application provider
 
 #### Security
 
 The proposed solution fulfills the following security criteria:
 
-- users maintain self-custody of private keys and maintain full ownership of funds
+- Users maintain self-custody of private keys and maintain full ownership of funds
 
-- users may recover their points in an event of a system failure
+- Users may recover their points in an event of a system failure
 
-- invalid transactions within the system can be challenged
+- Invalid transactions within the system can be challenged
 
 - 2 public and independent audits of smart contracts are available for reference
 
-- compatibility with public cloud Hardware Security Module via third party APIs.
+- Compatibility with public cloud Hardware Security Module via third party APIs
 
 ### 1.5 Non-goals
 
@@ -146,7 +144,7 @@ The proposed solution fulfills the following security criteria:
 
 ### 2.2.1 Architecture
 
-a. descriptions
+a. Descriptions
 
 b. Swimlane diagrams
 
@@ -240,7 +238,7 @@ b. What are the potential threats and liabilities?
 
 c. How will they be mitigated?
 
-d. Do the end users have to be concerned with data availability, or monitor the chain for byzantine events?
+d. Do the end-users have to be concerned with data availability, or monitor the chain for byzantine events?
 
 e. How to rollback services in response to mass exit?
 
