@@ -140,75 +140,43 @@ the proposed solution fulfills the following security criteria:
 
 ## 2. Proposed Solution / Design 
 
-### 2.1 Proposed solution description
+### 2.1 Proposed Smart Contract and Transaction Types
+//ANDY's CONTENT
 
-### 2.2 Pros and cons of the proposed  solution
+### 2.2 Demo Application Logic and architecture
 
-a. Pros
+### 2.2.1 Architecture
 
-b. Cons
+a. descriptions
 
-### 2.3 Business Logic
+b. Swimlane diagrams
 
-a. API changes
 
-b. Flowcharts - ?
+### 2.2.2 Server
 
-c. Error states
+a. API 
 
-d. Failure scenarios
-
-e. Limitations
-
-### 2.4 Architecture
-
-a. Swimlane diagrams
-
-b. Smart contracts
-
-c. Server
-
-d. Client
-
-### 2.5 Presentation Layer
+### 2.2.3 Client
 
 a. User requirements
 
-b. UX changes
+b. UI/UX
 
-c. UI changes
+c. Mockups with descriptions
 
-d. Wireframes with descriptions
+d. Platform Consideration
 
-e. Mobile concerns
+e. Errors and issues
 
-f. Web concerns
-
-g. Error handling
-
-### 2.6 Test Plan
-
-a. How do tests meet the requirements?
-
-b. Unit tests - ?
-
-c. Integration tests
-
-### 2.7 Monitoring and Alerting Plan - ?
-
-a. Logging plan and tools
-
-b. Monitoring plan and tools
-
-c. Metrics to be used to measure health
-
-d. Alerting plan and tools
 
 ## 3. Further Considerations
 
 ### 3.1 Third-party services and platforms considerations
 
 a. CurveGrid MultiBaas
+
+a.1) Moderator Minting/Approving/Depositing
+a.2) HSM
 
 b. Ethereum node
 
@@ -220,39 +188,31 @@ b. What does it cost to roll out the product?
 
 ### 3.3 Security considerations
 
-a. What are the potential threats and liabilities?
+a. Security Model: unpacking trustlessness vs decentralization
 
-b. How will they be mitigated?
+- Definition of trustless
+- How plasma chain is not decentralized, but still trust minimized
 
-c. How to rollback services under byzantine conditions?
+b. What are the potential threats and liabilities?
+
+c. How will they be mitigated?
+
+d. Do the end users have to be concerned with data availability, or monitor the chain for byzantine events?
+
+e. How to rollback services in response to mass exit?
+
 
 ### 3.4 Support considerations
 
-a. How will the support team get across information to users about common issues they may face while interacting with the changes?
+a. How OMG handle bugs and issues
 
-b. How will we ensure that the users are satisfied with the solution and can interact with it with minimal support?
+b. How to file support tickets and issues
 
-c. Who is responsible for the maintenance of the solution?
+## 4. Demo vs Production considerations
 
-### Demo vs Production considerations
+### Production Requirements for Reddit
 
-## 4. Success Evaluation
-
-### 4.1 Impact
-
-a. Security impact
-
-b. Performance impact
-
-c. Cost impact
-
-d. Impact on other components and services
-
-### 4.2 Metrics
-
-a. List of metrics to capture
-
-b. Tools to capture and measure metrics
+### Production Requirements for OMG
 
 ## 5. Resources
 
@@ -265,6 +225,8 @@ b. Tools to capture and measure metrics
 ### 5.3 Other resources
 
 - Load Test Results
+- Tests
+- Errors/Logging/Alerts
 - FAQ
 - User Guide
 - Moderator Guide
