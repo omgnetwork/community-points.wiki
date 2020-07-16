@@ -1,5 +1,5 @@
 
-## Community Points Engine
+## Points Engine
 
 ### Developed by:
 Name: title
@@ -21,18 +21,18 @@ _Project tracker_: [Github project board](https://github.com/omgnetwork/communit
 
 ### 1.1 Overview
 
-a. Problem
+The main goal of the product is to give enterprise projects and software companies a means to create scalable points and rewards systems on the Ethereum network, the second largest blockchain in the industry. Due to technical limitations, the current implementation of Ethereum cannot handle the required load of the modern applications, thus a corresponding scaling solution should be introduced.
 
-b. Value Proposition
-
-c. Summary
-
-OMG: Community Points Engine is a working proof of concept application that utilizes OMG Network as a trustless, high throughput settlement rail for community points transaction. The full demonstration consists of a working application and this document which contain details on how special mint, burn and subscription transactions can be implemented on the network. We demonstrate a full picture of how end users can have true ownership of community points and transact them in a manner that is fast, fee-less, trustless and usable. All with the security guarantee offered by Ethereum blockchain.
+OMG: Points Engine is a working proof of concept application that utilizes OMG Network as a trustless, high throughput settlement rail for community points transaction. The full demonstration consists of a working application and this document which contain details on how special mint, burn and subscription transactions can be implemented on the network. We demonstrate a full picture of how end users can have true ownership of community points and transact them in a manner that is fast, fee-less, trustless and usable. All with the security guarantee offered by Ethereum blockchain.
 
 The demo application have 3 different components:
 1. Points Wallet: a chrome plugin that simulates client application that demonstrates web2.0 usability
-2. Points Server: a gas relayer server that absorbs transaction fees for users
+2. Points Server: a fee relayer server that absorbs transaction fees for users
 3. HSM Wallet: a hardware security module signer that safely sign transactions for users.
+
+Not included in the demo is the design blueprint for a complete implementation, smart contracts and special transaction types.
+
+Note: this is an abstract overview of OMG Point Engine that can be utilized for multiple different purposes, however for demonstration purpose, the application and designs here are made with Reddit integration in mind.
 
 ### 1.2 Glossary / Terminology
 
@@ -52,17 +52,15 @@ Smart contract - a self-executing contract that is running on a blockchain ne
 
 Mint/minting - an event of issuing/creating new tokens on the Ethereum network.
 
+Karma -
+
+
+
 Burn/burning - an event of eliminating existing tokens out of circulation on the Ethereum network.
 
 Fee Relay - a method to allow for a third party wallet application to absorb transaction fee for an end user.
 
 ### 1.3 Product Requirements
-
-#### Goals
-
-The main goal of the product is to give enterprise projects and software companies a means to create scalable points and rewards systems on the Ethereum network, the second largest blockchain in the industry. Due to technical limitations, the current implementation of Ethereum cannot handle the required load of the modern applications, thus a corresponding scaling solution should be introduced.
-
-The OMG Network fixes this problem with a free browser extension that users can interact with to send tokens to each other. The extension offers an intuitive wallet client that performs the core functionality of making transactions for a particular points system (e.g. [Community Points by Reddit](https://www.reddit.com/community-points)).
 
 #### User Personas
 
@@ -76,8 +74,8 @@ The OMG Network fixes this problem with a free browser extension that users can 
 2. As a user, I can see the balance of my tokens in the browser while staying on the website.
 3. As a moderator, I can mint, distribute, and burn tokens.
 4. As a management team, I can absorb transaction fees for users.
-5. As a management team, I'm sure that my production service can run on the MG Network with an expected load.
-6. As a management team, I can understand how much work is left to ship a product into production on the OMG Network.
+5. As a management team, I'm sure that my production service can run on the OMG Network with an expected load.
+6. As a management team, I can understand how to take this design/PoC into production on the OMG Network.
 
 ### 1.4 Functional Requirements
 
