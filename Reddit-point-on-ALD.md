@@ -29,7 +29,7 @@ For Karma and Subreddit Point it is quite simple and standard. It will be using 
 
 However, the subscription would be more complex:
 - output type
-- subscription manager address (to make things simple, we will reuse subreddit oracle service address for this)
+- subscription manager address (to make things simple, we will assume it is some sort of subscription provided by subreddit and reuse subreddit oracle service address for this)
 - subscriber
 - expiration date
 
