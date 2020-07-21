@@ -12,7 +12,7 @@ By analyzing the reddit contract and its description, we would need some of the 
 - Total Karma per distribution round
 - Root chain timestamp for a child chain block number: we need relative time for subsciption
 
-To enable this, we would need new vault to support "deposit" those states as a output in the OMG network.
+To enable this, we would need new vault to support "deposit" those states as an output in the OMG network. The data correctness would be directly verified in L1 contract. Anyone should be able to act as the oracle to inject those state from L1 to L2.
 
 ### Layer 2 token state
 
@@ -84,4 +84,4 @@ A valid subscription tx should have the tx signed by the subreddit point owner, 
 
 ### Advance to next round
 
-There is an issue calculating the burned tokens in Layer 2 system. To finalize the the "burn" state back to layer 1, it would need 2 weeks to finalize that. As a result, it might not be practical to reflect the burned token amount in right the next distribution. However, we could have the burned token being reflected in the N + 2 round. So we have a specific burning contract (used as the burning address above). This burning contract will "exit" the burned token to lock into the contract but provide the total burned amount for the distribution contract to read from.
+There is an issue calculating the burned tokens in Layer 2 system. To finalize the the "burn" state back to layer 1, it would need 2 weeks to finalize that. As a result, it might not be practical to reflect the burned token amount right in the next distribution. However, we could have the burned token being reflected in the N + 2 round. So we have a specific burning contract (used as the burning address above). This burning contract will "exit" the burned token to lock into the contract but provide the total burned amount for the distribution contract to read from later in N+2 round.
