@@ -3,13 +3,12 @@
 
 ### Developed by:
 Name: title
-Name: title
-Name: title
+
 Name: title
 
-_Created on_: date
+Name: title
 
-_Last updated_: date
+Name: title
 
 _Project tracker_: [Github project board](https://github.com/omgnetwork/community-points/projects/1)
 
@@ -131,10 +130,6 @@ The proposed solution fulfills the following security criteria:
 
 - Compatibility with public cloud Hardware Security Module via third party APIs
 
-### 1.5 Non-goals
-
-### 1.6 Assumptions
-
 ## 2. Proposed Solution / Design 
 
 ### 2.1 Proposed Smart Contract and Transaction Types
@@ -206,20 +201,20 @@ _Notification Views_
 
 #### Platform Consideration
 
-The browser is currently tested on Chrome and Brave browsers, however other Chromium-based browsers might work.
-
-#### Errors and issues
+It's recommended to use Chrome and Brave browsers, however, other Chromium-based browsers may work.
 
 ## 3. Further Considerations
 
 ### 3.1 Third-party services and platforms considerations
 
-a. CurveGrid MultiBaas
+To run any OMG Network application it's required to use the following services:
+- Ethereum node: to sync with the rootchain. You can run your own node or use one of the infrastructure providers, such as [Infura](https://infura.io/).
+- Web3 wallet: to sign transactions. It's recommended to use [MetaMask](https://metamask.io/) browser extension.
 
-a.1) Moderator Minting/Approving/Depositing
-a.2) HSM
-
-b. Ethereum node
+Additionally, you may consider using [MultiBaas](https://docs.omg.network/3rd-party/multibaas) to access an intuitive administrative panel that allows the following:
+- Issuing, approving, and burning ERC20 tokens
+- Managing deposits, transfers, and exits on the OMG Network
+- Signing transactions with a hardware security module (HSM)
 
 ### 3.2 Cost analysis
 
@@ -240,8 +235,13 @@ c. How will they be mitigated?
 
 d. Do the end-users have to be concerned with data availability, or monitor the chain for byzantine events?
 
-e. How to rollback services in response to mass exit?
+It's recommended to run a [Watcher service](https://docs.omg.network/watcher/run-watcher-vps) for all of our clients. However, considering the fact that it requires certain DevOps skills and resources, it's not a feasible task for each end-user of this particilar application.
 
+Thus, the end-users don't have to be concerned about data availability or chain monitoring in the following scenarios:
+1. The infrastructure team of defined points system runs at least one instance of a Watcher to provide data availability for their end-users.
+2. The infrastructure team is cabable to run their own childhchain in case the OMG Network chain becomes byzantine.
+
+e. How to rollback services in response to mass exit?
 
 ### 3.4 Support considerations
 
