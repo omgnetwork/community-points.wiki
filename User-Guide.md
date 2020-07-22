@@ -1,4 +1,4 @@
-*By the end of the guide you should know how to make Reddit Community Points (RCP) transaction using a Chrome-based extension.*
+*By the end of the guide you should know how to make Reddit Community Points (RCP) transaction using a browser extension.*
 
 ### Goals
 
@@ -9,31 +9,9 @@ You should use this guide if you need to accomplish one of the following goals:
 
 ### Prerequisites
 
-1. Chrome-based browser.
-2. [Metamask](https://metamask.io/download.html) wallet extension.
-3. Basic understanding of Ethereum blockchain.
-
-### Metamask Setup
-
-> Should we move to a separate guide on the dev portal?
-
-Metamask is an Ethereum wallet that can hold ETH and different ERC20 tokens. It is required to interact with the OMG Network's solution for Reddit Community Points.
-
-After installing the Metamask extension, you will be prompted to get started. Follow the instructions and create your first wallet by clicking on `Create a Wallet` button.
-
-![](https://i.imgur.com/LkVjIaU.png)
-
-Then, agree with the privacy policy and generate a secure password you will use to work with the application.
-
-The last step is to save and verify your backup phrase. This is a mechanism to make sure you can always restore your funds if you lose access to the laptop or mobile device where the wallet is currently used.
-
-![](https://i.imgur.com/6qlq7fy.png)
-
-Make sure to save this phrase in a secure place offline, and never share it with anybody. After you copied the secret words, you'll need to enter them in the exact sequence as they were presented to you before.
-
-As a result, you can finally access your first Ethereum wallet.
-
-![](https://i.imgur.com/Gl1wuvA.png)
+1. [Chrome](https://www.google.com/chrome/) or [Brave](https://brave.com/download/) browser.
+2. [MetaMask](https://docs.omg.network/3rd-party/metamask) extension.
+3. Basic understanding of [Ethereum](https://ethereum.org/en/) blockchain.
 
 ### Reddit Wallet Setup
 
@@ -64,7 +42,7 @@ If a subreddit supports the RCP, you can open a wallet by opening the page setti
 
 ![](https://i.imgur.com/BGYqxxi.png)
 
-When you open the Reddit Wallet Client the first time, you'll be prompted to connect with the Metamask. Click the `Connect` button in the opened pop up. If you can't see it, select the Metamask icon in the top corner of your browser.
+When you open the Reddit Wallet Client the first time, you'll be prompted to connect with the Metamask. Click the `Connect` button in the opened popup. If you can't see it, select the Metamask icon in the top corner of your browser.
 
 After establishing the connection, you'll see the following application:
 
@@ -74,7 +52,7 @@ To send the RCP tokens, fill the amount and the recipient's Reddit username (lin
 
 ![](https://i.imgur.com/ZGpUfGx.png)
 
-The transaction will prompt a confirmation in Metamask and will be placed in wallet's history:
+The transaction will prompt a confirmation in Metamask and will be placed in the wallet's history. Note, you won't be able to make another transaction until your current transaction hasn't changed the status to `Confirmed`. This time is required to create a new block on the OMG Network and can take a few seconds.
 
 ![](https://i.imgur.com/eXPyP0L.png)
 
