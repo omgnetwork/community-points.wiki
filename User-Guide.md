@@ -13,18 +13,27 @@ You should use this guide if you need to accomplish one of the following goals:
 2. [MetaMask](https://docs.omg.network/3rd-party/metamask) extension.
 3. Basic understanding of [Ethereum](https://ethereum.org/en/) blockchain.
 
-### Reddit Wallet Setup
+### Wallet Client Setup
 
-Before you can interact with RCP tokens, you need to install a Reddit Wallet Client that will allow making transactions on the OMG Network.
+Before you can interact with RCP tokens, you need to install a Wallet Client (browser extension) that allows making transactions on the OMG Network.
 
-To install the extension, use the following steps:
+To install the client, use the following steps:
 
-1. Download the latest release of the [Reddit Wallet Client](https://github.com/omgnetwork/community-points/releases) by the OMG Network and unpack it. The file that you need will have `Release_RELEASE_VERSION_NAME.zip` name where `RELEASE_VERSION_NAME` is the name of the latest stable release (e.g. `v1.0.0`).
-2. Enable Developer mode in your Chrome browser as follows:
+#### 1. Download the latest release of the wallet. 
+
+Due to time constraints, the demo application wasn't published on the Chrome Web Store, so you need to download and install the extension manually. Please use [the official repository](https://github.com/omgnetwork/community-points/releases) that contains the latest release. The file needed will have `Release_RELEASE_VERSION_NAME.zip` name where `RELEASE_VERSION_NAME` is the name of the latest stable release (e.g. `v1.0.0`).
+
+![](https://i.imgur.com/5bmQFz5.png)
+
+#### 2. Enable developer mode.
+
+To install applications that haven't been published to the Chrome Web Store yet, you need to enable developer mode in your browser.
 
 ![](https://i.imgur.com/SdP709a.png)
 
-3. Click the `Load unpacked` button and select the unpacked folder that contains application files.
+#### 3. Add application files.
+
+Each Chrome extension consists of a specific set of files (e.g. scripts, images, HTML files) that make the application running. Thus, to add the application manually, you need to add these files to your local extensions. You can drag and drop the files directly to your browser or click the `Load unpacked` button and select an archive that contains downloaded files:
 
 ![](https://i.imgur.com/mtDzAht.png)
 
@@ -34,23 +43,39 @@ If everything is successful, you will see a new extension in your browser.
 
 ### RCP Transfers
 
-To send RCP tokens, open a subreddit that supports Reddit Community Points. For this particular demo, the supported subreddits include: `omise_go`. If a selected subreddit doesn't support RCP, you will see the following message:
+#### 1. Open a subreddit that supports Reddit Community Points. 
+
+You can interact with RCP only on supported subreddits. For this particular demo, these include: `omise_go`. If a selected subreddit doesn't support RCP, you will see the following message:
 
 ![](https://i.imgur.com/uhXizJo.png)
 
-If a subreddit supports the RCP, you can open a wallet by opening the page settings or clicking the wallet's icon as follows:
+#### 2. Open the Wallet Client.
+
+There are two ways to open the Wallet Client:
+- Open the page settings with the right-click menu and select the `Reddit Wallet`.
+- Click the Wallet Client icon in the pinned extensions in the right corner of your browser.
 
 ![](https://i.imgur.com/BGYqxxi.png)
 
-When you open the Reddit Wallet Client the first time, you'll be prompted to connect with the Metamask. Click the `Connect` button in the opened popup. If you can't see it, select the Metamask icon in the top corner of your browser.
+#### 3. Connect with the MataMask.
+
+When you open the wallet the first time, you'll be prompted to connect with the Metamask. Click the `Connect` button in the opened popup. If you can't see it, select the Metamask icon in the top corner of your browser.
 
 After establishing the connection, you'll see the following application:
 
 ![](https://i.imgur.com/UUnYT7S.png)
 
+#### 4. Publish your ETH address.
+
+If you want to make your Reddit username available and searchable to others, you need to add it to the corresponding [subreddit thread](https://www.reddit.com/r/OMG_test_yolo/comments/ho07gz/romg_test_yolo_lounge/). This limitation is set due to inability to link your ETH address with your Reddit username directly in the profile settings. Production implementation of the application implies the latter part to be added by the Reddit development team.
+
+#### 5. Create a transaction.
+
 To send the RCP tokens, fill the amount and the recipient's Reddit username (linked to their Ethereum address), and click `Transfer` as follows:
 
 ![](https://i.imgur.com/ZGpUfGx.png)
+
+#### 6. Confirm a transaction.
 
 The transaction will prompt a confirmation in Metamask and will be placed in the wallet's history. Note, you won't be able to make another transaction until your current transaction hasn't changed the status to `Confirmed`. This time is required to create a new block on the OMG Network and can take a few seconds.
 
