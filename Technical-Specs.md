@@ -218,22 +218,22 @@ Additionally, you may consider using [MultiBaas](https://docs.omg.network/3rd-pa
 
 ### 3.2 Cost analysis
 
-a. What is the cost to run the solution per day/month?
+#### What is the cost to run the solution per day/month?
 
-b. What does it cost to roll out the product? 
+#### What does it cost to roll out the product? 
 
 ### 3.3 Security considerations
 
-a. Security Model: unpacking trustlessness vs decentralization
+#### Security Model: unpacking trustlessness vs decentralization
 
 - Definition of trustless
 - How plasma chain is not decentralized, but still trust minimized
 
-b. What are the potential threats and liabilities?
+#### What are the potential threats and liabilities?
 
-c. How will they be mitigated?
+#### How will they be mitigated?
 
-d. Do the end-users have to be concerned with data availability, or monitor the chain for byzantine events?
+#### Do the end-users have to be concerned with data availability or monitor the chain for byzantine events?
 
 It's recommended to run a [Watcher service](https://docs.omg.network/watcher/run-watcher-vps) for all of our clients. However, considering the fact that it requires certain DevOps skills and resources, it's not a feasible task for each end-user of this particilar application.
 
@@ -241,13 +241,13 @@ Thus, the end-users don't have to be concerned about data availability or chain 
 1. The infrastructure team of defined points system runs at least one instance of a Watcher to provide data availability for their end-users.
 2. The infrastructure team is cabable to run their own childhchain in case the OMG Network chain becomes byzantine.
 
-e. How to rollback services in response to mass exit?
+#### How to rollback services in response to mass exit?
 
 ### 3.4 Support considerations
 
-a. How OMG handle bugs and issues
+#### How OMG handle bugs and issues
 
-b. How to file support tickets and issues
+#### How to file support tickets and issues
 
 ## 4. Demo vs Production considerations
 
