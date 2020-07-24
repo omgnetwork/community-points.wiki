@@ -141,13 +141,54 @@ The proposed solution fulfills the following security criteria:
 
 ### 2.2.1 Architecture
 
-a. Descriptions
+#### Descriptions
 
-b. Swimlane diagrams
+#### Swimlane diagrams
 
 ### 2.2.2 Server
 
-a. API 
+#### Fee Relayer API
+
+This section demonstrates a general overview of the Fee Relayer API. For more details, please refer to [Points Swagger document](https://github.com/omgnetwork/community-points/blob/master/fee-relayer/swagger/swagger.yaml).
+
+##### Create a Relayed Transaction
+
+```
+POST /create-relayed-tx
+```
+Constructs a relayed transaction.
+
+_Attributes:_
+| Name   | Type                | Required | Description              |
+|:------ |:------------------- |:-------- |:------------------------ |
+| utxos  | [tx_input]          | Yes      | Transaction UTXOs        |
+| amount | BigNum, string, int | Yes      | Amount of tokens to send |
+| to     | string              | Yes      | Receiver address         |
+
+##### Submit a Relayed Transaction
+
+```
+POST /submit-relayed-tx
+```
+Submits a relayed transaction.
+
+_Attributes:_
+| Name       | Type     | Required | Description                                |
+|:---------- |:-------- |:-------- |:------------------------------------------ |
+| tx         | tx       | Yes      | Transaction body                           |
+| signatures | [string] | Yes      | A list of signatures to sign a transaction |
+
+##### Cancel a Relayed Transaction
+
+```
+POST /cancel-relayed-tx
+```
+Cancels a transaction
+
+_Attributes:_
+| Name       | Type     | Required | Description                                |
+|:---------- |:-------- |:-------- |:------------------------------------------ |
+| tx         | tx       | Yes      | Transaction body                           |
 
 ### 2.2.3 Client
 
