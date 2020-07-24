@@ -69,10 +69,12 @@ Fee Relay - a method to allow for a third party wallet application to absorb tra
 
 1. As a user, I can send tokens to another user via OMG Network in my browser while staying on the website (e.g. Reddit).
 2. As a user, I can see the balance of my tokens in the browser while staying on the website.
-3. As a moderator, I can mint, distribute, and burn tokens.
-4. As a management team, I can absorb transaction fees for users.
-5. As a management team, I'm sure that my production service can run on the OMG Network with an expected load.
-6. As a management team, I can understand how to take this design/PoC into production on the OMG Network.
+3. As a user, I can view the history of transactions while staying on the website.
+4. As a user, I can purchase various digital items while staying on the website.   
+5. As a moderator, I can mint, distribute, and burn tokens.
+6. As a management team, I can absorb transaction fees for users.
+7. As a management team, I'm sure that my production service can run on the OMG Network with an expected load.
+8. As a management team, I can understand how to take this design/PoC into production on the OMG Network.
 
 ### 1.4 Functional Requirements
 
@@ -155,7 +157,7 @@ _Main View_
 
 The main view displays the name of the points page (e.g. subreddit), the wallet address, and the current balance of the token that represents this particular points system. A user should be able to copy the address by selecting it or clicking the copy button near the address.
 
-Additionally, the view contains `Transfer` and `History` tabs that represent corresponding data or actions. By default, a selected tab is set to `Transfer`.
+Additionally, the view contains `Transfer, `History`, and `Merch` tabs that represent corresponding data or actions. By default, a selected tab is set to `Transfer`.
 
 _Transfer View_
 
@@ -174,7 +176,11 @@ Each transaction item includes:
 - The amount in USD (or another local currency)
 - A copy button that copies recipient or sender (depending on transaction type)
 
-Also, each item should be clickable and refer to a blockchain explorer of the network used during a transaction (Rinkeby, Ropsten, or Mainnet). If history becomes too long, a user should see only the first few items, and retrieve the rest by clicking on `Load more` button. 
+Also, each item should be clickable and refer to a blockchain explorer of the network used during a transaction (Rinkeby, Ropsten, or Mainnet). If history becomes too long, a user should see only the first few items, and retrieve the rest by clicking on the `Load more` button. 
+
+_Merch View_
+
+The Merch View contains a list of digital goods (e.g. flairs) a user can purchase. Each item should have its own icon and price. Each purchase is associated with certain metadata that defines a possessed item and implies the burning of tokens (sending tokens to non-recoverable address).
 
 _Notification Views_
 
@@ -189,11 +195,15 @@ An extension should notify users in the following scenarios:
 
 _Main & Transfer Views_
 
-![](https://i.imgur.com/bxhsPar.png)
+![](https://i.imgur.com/LNhzIg9.png)
 
 _History View_
 
-![](https://i.imgur.com/7pgd8Db.png)
+![](https://i.imgur.com/xCC29jF.png)
+
+_Merch View_
+
+![](https://i.imgur.com/0HBRbNe.png)
 
 _Notification Views_
 
@@ -235,11 +245,11 @@ Additionally, you may consider using [MultiBaas](https://docs.omg.network/3rd-pa
 
 #### Do the end-users have to be concerned with data availability or monitor the chain for byzantine events?
 
-It's recommended to run a [Watcher service](https://docs.omg.network/watcher/run-watcher-vps) for all of our clients. However, considering the fact that it requires certain DevOps skills and resources, it's not a feasible task for each end-user of this particilar application.
+It's recommended to run a [Watcher service](https://docs.omg.network/watcher/run-watcher-vps) for all of our clients. However, considering the fact that it requires certain DevOps skills and resources, it's not a feasible task for each end-user of this particular application.
 
 Thus, the end-users don't have to be concerned about data availability or chain monitoring in the following scenarios:
 1. The infrastructure team of defined points system runs at least one instance of a Watcher to provide data availability for their end-users.
-2. The infrastructure team is cabable to run their own childhchain in case the OMG Network chain becomes byzantine.
+2. The infrastructure team is capable to run their own childhchain in case the OMG Network chain becomes byzantine.
 
 #### How to rollback services in response to mass exit?
 
