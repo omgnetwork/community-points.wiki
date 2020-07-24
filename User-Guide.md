@@ -63,7 +63,7 @@ When you open the wallet the first time, you'll be prompted to connect with the 
 
 After establishing the connection, you'll see the following application:
 
-![](https://i.imgur.com/UUnYT7S.png)
+![](https://i.imgur.com/y5BaMub.png)
 
 #### 4. Publish your ETH address.
 
@@ -73,12 +73,12 @@ If you want to make your Reddit username available and searchable to others, you
 
 To send the RCP tokens, fill the amount and the recipient's Reddit username (linked to their Ethereum address), and click `Transfer` as follows:
 
-![](https://i.imgur.com/ZGpUfGx.png)
+![](https://i.imgur.com/LNhzIg9.png)
 
 #### 6. Confirm a transaction.
 
 The transaction will prompt a confirmation in Metamask and will be placed in the wallet's history. Note, you won't be able to make another transaction until your current transaction hasn't changed the status to `Confirmed`. This time is required to create a new block on the OMG Network and can take a few seconds.
 
-![](https://i.imgur.com/eXPyP0L.png)
+![](https://i.imgur.com/xCC29jF.png)
 
 After the transaction is confirmed, you will see the status change from `Pending` (yellow) to `Confirmed` (green).
