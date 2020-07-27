@@ -27,11 +27,11 @@ OMG Points Engine is a working proof of concept application that utilizes OMG Ne
 The demo application has 3 different components:
 1. Points Wallet: a chrome plugin that simulates client application that demonstrates web2.0 usability
 2. Points Server: a fee relayer server that absorbs transaction fees for users
-3. HSM Wallet: a hardware security module signer that safely sign transactions for users.
+3. HSM Wallet: a hardware security module signer that safely signs transactions for users.
 
 Not included in the demo is the design blueprint for a complete implementation, smart contracts, and special transaction types.
 
-Note: this is an abstract overview of the OMG Point Engine that can be utilized for multiple use cases, however for demonstration purposes, the application and designs here are made with Reddit integration in mind.
+Note: this is an abstract overview of the OMG Points Engine that can be utilized for multiple use cases, however for demonstration purposes, the application and designs here are made with Reddit integration in mind.
 
 ### 1.2 Glossary / Terminology
 
@@ -198,7 +198,7 @@ _Main View_
 
 The main view displays the name of the points page (e.g. subreddit), the wallet address, and the current balance of the token that represents this particular points system. A user should be able to copy the address by selecting it or clicking the copy button near the address.
 
-Additionally, the view contains `Transfer, `History`, and `Merch` tabs that represent corresponding data or actions. By default, a selected tab is set to `Transfer`.
+Additionally, the view contains `Transfer`, `History`, and `Merch` tabs that represent corresponding data or actions. By default, a selected tab is set to `Transfer`.
 
 _Transfer View_
 
@@ -262,7 +262,7 @@ To run any OMG Network application it's required to use the following services:
 - Ethereum node: to sync with the rootchain. You can run your own node or use one of the infrastructure providers, such as [Infura](https://infura.io/).
 - Web3 wallet: to sign transactions. It's recommended to use [MetaMask](https://metamask.io/) browser extension.
 
-Additionally, you may consider using [MultiBaas](https://docs.omg.network/3rd-party/multibaas) to access an intuitive administrative panel that allows the following:
+Additionally, you may consider using [MultiBaas](https://docs.omg.network/3rd-party/multibaas) to access an intuitive administration panel that allows the following:
 - Issuing, approving, and burning ERC20 tokens
 - Managing deposits, transfers, and exits on the OMG Network
 - Signing transactions with a hardware security module (HSM)
@@ -296,7 +296,7 @@ Thus, the end-users don't have to be concerned about data availability or chain 
 
 ### 3.4 Support considerations
 
-#### How OMG handle bugs and issues
+#### How OMG handles bugs and issues
 
 #### How to file support tickets and issues
 
@@ -308,14 +308,9 @@ Thus, the end-users don't have to be concerned about data availability or chain 
 
 ## 5. Resources
 
-### 5.1 Security
-
 - Plasma Network Security
 - Contracts Audits
 - HSM
-
-### 5.3 Other resources
-
 - Load Test Results
 - Tests
 - Errors/Logging/Alerts
