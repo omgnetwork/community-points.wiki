@@ -139,6 +139,8 @@ The proposed solution fulfills the following security criteria:
 
 ### 2.2 Demo Application Architecture Description
 
+![Demo application architecture](https://user-images.githubusercontent.com/20870134/88538064-e790e480-d038-11ea-9185-e2123e8898d5.png)
+
 #### Points Engine Client
 
 we are utilizing web as the platform of choice for this demonstration due to the simplicity of integration with current ecosystem tooling. The current supported browsers are Brave and Chrome
@@ -197,6 +199,9 @@ We offer OMG Watcher on Mainnet as a public service that anyone can use. However
 #### Descriptions
 
 #### Swimlane diagrams
+
+![Get Balance](https://user-images.githubusercontent.com/20870134/88538092-f4153d00-d038-11ea-914c-43cffe9c7791.png)
+![Fee-less transaction](https://user-images.githubusercontent.com/20870134/88538053-e364c700-d038-11ea-8d5c-f5863a5d7e3e.png)
 
 ### 2.2.2 Server
 
