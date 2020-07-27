@@ -380,12 +380,12 @@ Thus, the end-users don't have to be concerned about data availability or chain 
 ## 5. Resources
 
 - Plasma Network Security
-- Contracts Audits
+- [Contracts Audits](https://docs.omg.network/security/audits)
 - HSM
 - Load Test Results
-- Tests
+- Tests: [contracts](https://github.com/omgnetwork/community-points/tree/master/contracts/test), [fee-relayer](https://github.com/omgnetwork/community-points/tree/master/fee-relayer/test) 
 - Errors/Logging/Alerts
-- FAQ
-- User Guide
-- Moderator Guide
-- Deployment Guide
+- [FAQ](https://docs.omg.network/faq)
+- [User Guide](https://github.com/omgnetwork/community-points/wiki/User-Guide)
+- Moderator Guide: [MultiBaas General](https://docs.omg.network/3rd-party/multibaas), [MultiBaas Reddit](todo)
+- [Deployment Guide](https://github.com/omgnetwork/community-points/tree/master/client)
