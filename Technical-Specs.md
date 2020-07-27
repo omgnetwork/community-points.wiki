@@ -143,28 +143,26 @@ The proposed solution fulfills the following security criteria:
 
 #### Points Engine Client
 
-we are utilizing web as the platform of choice for this demonstration due to the simplicity of integration with current ecosystem tooling. The current supported browsers are Brave and Chrome
+We are utilizing Web as the platform of choice for this demonstration due to the simplicity of integration with current ecosystem tooling. The currently supported browsers are Brave and Chrome.
 
--  r/omgnetwork: the application is designed to work while the user is interacting in a specific community, in this case it is r/omgnetwork. This is also a way to introduce the product in a seemless manner and not risking breaking the experience of the community platform.
+- r/omgnetwork: the application is designed to work while the user is interacting in a specific community, in this case, it is r/omgnetwork. This is also a way to introduce the product in a seamless manner and not risking breaking the experience of the community platform.
 
-- web3 provider: any web3 provider that injects web3 object into the DOM, exposes current user's Ethereum account balance and support EIP712 transaction signing. Because we are reliant on non-custodial solution, users will have full ownership of funds. For the demonstration, we are pushing the web3 and wallet provider responsibility to Metamask.
+- Web3 provider: any Web3 provider that injects Web3 object into the DOM, exposes the current user's Ethereum account balance and supports EIP712 transaction signing. Because we are reliant on a non-custodial solution, users will have full ownership of funds. For the demonstration, we are pushing the Web3 and wallet provider responsibility to Metamask.
 
-- Points extension: the user interface and core business logic for the user. It interacts with a few different services including the public Reddit API, web3 provider, and fee relay services. It currently offers multiple functionalities:
-
+- Points extension: the user interface and core business logic for the user. It interacts with a few different services including the public Reddit API, Web3 provider, and fee relay services. It currently offers multiple functionalities:
 
     1. transact points without fee tokens
     2. purchase items (ie. Flairs) with points token
     3. address identity via community usernames
     4. view balance, and transaction history. 
 
+A browser extension is the easiest platform to deploy and develop as a PoC. The Points client could be running on any other platforms including native applications as long as wallet signing APIs are provided for. 
 
-    Browser extension is the easiest platform to deploy and develop as a PoC. The Points client could be running on any other platforms including native applications as long as wallet signing APIs are provided for. 
-
-    Our extensions demonstrates how point functionality can be introduced in a manner that is abstracted away from a typical Blockchain usability, thus allows end user to retain the same experience as point transactions on regular web2.0
+Our extension demonstrates how point's functionality can be introduced in a manner that is abstracted away from typical Blockchain usability, thus allows end-user to retain the same experience as point transactions on regular web2.0
     
 #### Community Platform: Reddit API
 
-the points engine runs on top of an existing point platform, in our cases we leverage Reddit's public  APIs for the following functions:
+The points engine runs on top of an existing point platform. In our case, we leverage Reddit's public  APIs for the following functions:
 
 1. *User identity*: to reduce complications around maintaining user names and wallet address relation, we are reliant on the Community Platform's API as the sole identity provider. However, a more robust or trustless identity scheme could be introduced.
 
@@ -172,31 +170,46 @@ the points engine runs on top of an existing point platform, in our cases we lev
 
 #### Points Engine Server
 
-the server-side of the Points Engine is where most of the complexity is handled. The server consists of multiple horizontally scaled Node.js services connected to a relational database. The services can perform the following features:
+The server-side of the Points Engine is where most of the complexity is handled. The server consists of multiple horizontally scaled Node.js services connected to a relational database. The services can perform the following features:
 
-1. *fee-relayed transactions*: the clients of the points engine can make fee-less transactions. From the usability perspective, it means that the user can make transactions on the network without paying transaction cost. This is also a useful abstraction for user onboarding without requiring additional ERC20 tokens and ETH. Fee-relay transactions is a design pattern and can be implemented natively on OMG network's UTXO transaction model, you can read about this [here](TODO).
+1. *Fee-relayed transactions*: the clients of the points engine can make fee-less transactions. From the usability perspective, it means that the user can make transactions on the network without paying transaction costs. This is also a useful abstraction for user onboarding without requiring additional ERC20 tokens and ETH. Fee-relay transactions is a design pattern and can be implemented natively on the OMG Network's UTXO transaction model, you can read about this [here](TODO).
 
-2. *serve multiple concurrent clients transactions*: we utilize different services as a way of handling complex UTXO management. This means that the higher load on the network will not deteriorate the experience of other users. More client applications may transact with Points at the same time. This service the requirements for better transactional scalability, usability, while preserving Plasma security.
+2. *Serve multiple concurrent client transactions*: we utilize different services as a way of handling complex UTXO management. This means that the higher load on the network will not deteriorate the experience of other users. More client applications may transact with Points at the same time. This service the requirements for better transactional scalability, usability, while preserving Plasma security.
 
-3. *Cloud-based HSM module*: Given that compromised private keys can have catastrophic consequences for operators. We ensure that different key management schemes and standards are possible. High throughput hot wallet transactors like fee relayers are best managed on a Cloud-based hardware security module to be compliant with enterprise best practices. This implementation utilizes MultiBaaS module along with Azure Vault.
+3. *Cloud-based HSM module*: Given that compromised private keys can have catastrophic consequences for operators. We ensure that different key management schemes and standards are possible. High throughput hot wallet transactors like fee relayers are best managed on a Cloud-based hardware security module to be compliant with enterprise best practices. This implementation utilizes the MultiBaaS module along with Azure Vault.
 
-
-we support modern operational standards and run this application inside Docker container, orchestrated on Kubernetes with Google Cloud as the deployment target. However, infrastructure requirement can change based on client demand.
+We support modern operational standards and run this application inside Docker container, orchestrated on Kubernetes with Google Cloud as the deployment target. However, infrastructure requirements can change based on client demand.
 
 #### Admin/Moderator Dashboard
 
-Treasury management is difficult to achieve on a public blockchain, especially for platform administrators and moderators who are non-crypto native. We show that we can provide a highly usable abstractions for back office operations via an admin dashboard provided on the MultiBaaS. Our community moderators can sign in via role-based access (RBAC) to make deposits, transactions, and points distribution right on the dashboard without prior web3 experience. They can have a choice to choose between non-custodial wallets such as Metamask and Cloud HSM.
+Treasury management is difficult to achieve on a public blockchain, especially for platform administrators and moderators who are non-crypto native. We show that we can provide a highly usable abstraction for back-office operations via an admin dashboard provided on the MultiBaaS. Our community moderators can sign in via role-based access (RBAC) to make deposits, transactions, and points distribution right on the dashboard without prior Web3 experience. They can have a choice to choose between non-custodial wallets such as Metamask and Cloud HSM.
 
 #### Blockchain Infrastructure
 
-This is the settlement layer of Points transactions as well as how the Points Engine maintain it's trustlessness guarantees. You can read more about the Plasma protocol [here](TODO)
+This is the settlement layer of Points transactions as well as how the Points Engine maintains it's trustlessness guarantees. You can read more about the Plasma protocol [here](TODO).
 
-We offer OMG Watcher on Mainnet as a public service that anyone can use. However it is recommended that each entity that do not wish to trust OMG as a chain operator should run their own Watcher. In this case, Watcher node can be managed by the community platform provider like Reddit itself, a Blockchain node service provider, or self-hosted via the core community members. A light client implementation may also be a possible option.
-
+We offer OMG Watcher on Mainnet as a public service that anyone can use. However, it is recommended that each entity that does not wish to trust OMG as a chain operator should run their own Watcher. In this case, the Watcher node can be managed by the community platform provider like Reddit itself, a Blockchain node service provider, or self-hosted via the core community members. Light client implementation may also be a possible option.
 
 ### 2.2.1 Architecture
 
-#### Descriptions
+#### Application Flow
+
+The overall flow using such architecture involves the following steps:
+1. A user opens a browser client and installs the Community Points extension.
+2. A user goes to a subreddit that supports community points (e.g. `r/omgnetworkhq`).
+3. An extension verifies that the user is located on a supported subreddit and prompts a signature request to connect via a Web3 wallet (e.g. MetaMask).
+4. A user confirms the signature and appears on the main screen of the extension.
+5. An extension fetches the user’s data from the Reddit Public API and presents this info to the extension interface.
+6. A user fills the amount and recipient username and initiates the transaction request to a fee relayer via an extension.
+7. An extension fetches and takes spendable user’s UTXO(s) that can cover the defined amount in the transaction.
+8. An extension makes a POST request `/create-relayed-tx` to create a relayed transaction.
+9. A fee relayer fetches its UTXO that can cover the transaction fee, and creates a transaction based on the user’s UTXO(s) and fee relayer’s UTXO.
+10. A fee relayer requests a user to sign a relayed transaction.
+11. A user signs a transaction with a Web3 wallet. If a user doesn’t sign a transaction, the extension cancels it by sending a POST request `/cancel-relayed-tx` to a fee relayer.
+12. An extension sends a POST request `/submit-relayed-tx` to a fee relayer to submit a transaction.
+13. A fee relayer signs the transaction and submits it to the OMG Network via the Watcher service. If the fee relayer needs to sign a transaction via HSM, it needs to make a request to a MultiBaas platform first.
+14. Childchain operator creates a block on the OMG Network and submits it to the Ethereum Network.
+15. After the transaction is confirmed, the user receives a notification and can view the transaction in the Block Explorer.
 
 #### Swimlane diagrams
 
