@@ -327,7 +327,9 @@ It's recommended to use Chrome and Brave browsers, however, other Chromium-based
 
 ## 3. Further Considerations
 
-### 3.1 Third-party services and platforms considerations
+### 3.1 Claim transaction design
+
+### 3.2 Third-party services and platforms considerations
 
 To run any OMG Network application it's required to use the following services:
 - Ethereum node: to sync with the rootchain. You can run your own node or use one of the infrastructure providers, such as [Infura](https://infura.io/).
@@ -338,7 +340,7 @@ Additionally, you may consider using [MultiBaas](https://docs.omg.network/3rd-pa
 - Managing deposits, transfers, and exits on the OMG Network
 - Signing transactions with a hardware security module (HSM)
 
-### 3.2 Cost analysis
+### 3.3 Cost analysis
 
 #### What is the cost to run the solution per day/month?
 
