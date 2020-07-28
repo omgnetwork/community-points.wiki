@@ -392,9 +392,14 @@ We offer OMG Watcher on Mainnet as a public service that anyone can use. However
 
 ## 4. Demo vs Production considerations
 
-### Production Requirements for Reddit
+The demo as outlined in this document may be considered a minimal viable product. There are many other considerations to be made in order to effectively run this service in production with expectation for high volume transactions with millions of active users. It is often difficult to anticipate what these requirements maybe, but below are the questions worth considering.
 
-### Production Requirements for OMG
+- What is the expected up time for the service? Is there a minimum SLA?
+- What is the number of concurrent transactions expected on the Points engine?
+- How will user private key be managed?
+- Which other entities can be expected to run a watcher?
+- What is the maximum amount of time that most clients are expected to be offline?
+- How will user identity be provided and made discoverable to other users?
 
 ## 5. Resources
 
