@@ -194,8 +194,6 @@ Treasury management is difficult to achieve on a public blockchain, especially f
 
 This is the settlement layer of Points transactions as well as how the Points Engine maintains it's trustlessness guarantees. You can read more about the Plasma protocol [here](TODO).
 
-We offer OMG Watcher on Mainnet as a public service that anyone can use. However, it is recommended that each entity that does not wish to trust OMG as a chain operator should run their own Watcher. In this case, the Watcher node can be managed by the community platform provider like Reddit itself, a Blockchain node service provider, or self-hosted via the core community members. Light client implementation may also be a possible option.
-
 ### 2.2.1 Architecture
 
 #### Application Flow
@@ -389,6 +387,8 @@ It's recommended to run a [Watcher service](https://docs.omg.network/watcher/run
 Thus, the end-users don't have to be concerned about data availability or chain monitoring in the following scenarios:
 1. The infrastructure team of defined points system runs at least one instance of a Watcher to provide data availability for their end-users.
 2. The infrastructure team is capable to run their own childhchain in case the OMG Network chain becomes byzantine.
+
+We offer OMG Watcher on Mainnet as a public service that anyone can use. However, it is recommended that each entity that does not wish to trust OMG as a chain operator should run their own Watcher. In this case, the Watcher node can be managed by the community platform provider like Reddit itself, a Blockchain node service provider, or self-hosted via the core community members. Light client implementation may also be a possible option for end-users.
 
 ## 4. Demo vs Production considerations
 
