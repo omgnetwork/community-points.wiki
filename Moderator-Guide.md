@@ -1,5 +1,3 @@
-# Moderator Guide
-
 *By the end of the guide you should know how to interact with Reddit Community Points (RCP) using MultiBaas tool provided by [Curvegrid](https://curvegrid.com/).*
 
 ### Goals
