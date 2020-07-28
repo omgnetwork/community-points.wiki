@@ -22,12 +22,12 @@ _Project tracker_: [Github project board](https://github.com/omgnetwork/communit
 
 The main goal of the product is to give enterprise projects and software companies a means to create scalable points and rewards systems on the Ethereum network, the second largest blockchain in the industry. Due to technical limitations, the current implementation of Ethereum cannot handle the required load of the modern applications, thus a corresponding scaling solution should be introduced.
 
-OMG Points Engine is a working proof of concept application that utilizes OMG Network as a trustless, high throughput settlement rail for community points transaction. The full demonstration consists of a working application and this document which contains details on how special mint, burn, and subscription transactions can be implemented on the network. We demonstrate a full picture of how end users can have true ownership of community points and transact them in a manner that is fast, fee-less, trustless, and usable. All with the security guarantee offered by Ethereum blockchain.
+OMG Points Engine is a working proof of concept application that utilizes OMG Network as a trustless, high throughput settlement rail for community points transaction. The full demonstration consists of a working application and this document which contains details on how special claim, burn, and subscription transactions can be implemented on the network. We demonstrate a full picture of how end users can have true ownership of community points and transact them in a manner that is fast, fee-less, trustless, and usable. All with the security guarantee offered by Ethereum blockchain.
 
-The demo application has 3 different components:
+The demo application consist of 3 different components:
 1. Points Wallet: a chrome plugin that simulates client application that demonstrates web2.0 usability
 2. Points Server: a fee relayer server that absorbs transaction fees for users
-3. HSM Wallet: a hardware security module signer that safely signs transactions for users.
+3. Points Admin Dashboard: a dashboard that gives administrator/moderator simple access to make transactions and treasury management
 
 Not included in the demo is the design blueprint for a complete implementation, smart contracts, and special transaction types.
 
