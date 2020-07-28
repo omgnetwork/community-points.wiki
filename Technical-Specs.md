@@ -135,7 +135,13 @@ The proposed solution fulfills the following security criteria:
 ## 2. Proposed Solution / Design 
 
 ### 2.1 Proposed Smart Contract and Transaction Types
-//ANDY's CONTENT
+
+We try to balance implementation complexity with the necessary trustlessness requirement as outlined in the requirement specs. However, tokenomics is a complex topic that requires a substantial amount of iterative design process. For the purpose of this application, we will treat claiming and subscription process as a black box, while offering 2 design choices that Community Points can take into production with sample code for demonstration purpose. Each solution design makes tradeoffs in cost, complexity and feature requirements
+
+We are happy to actively discuss and engage in design thinking process for the token transaction that fascilitates claims and subscriptions as outlined here.
+
+1. Simple Claim and Subscription with full compatibility with current OMG Network V1
+2. Claim and Subscription as special OMG Plasma Framework transaction types
 
 ### 2.2 Demo Application Architecture Description
 
