@@ -1,5 +1,5 @@
 
-## Points Engine
+## Community Points Engine
 
 ### Developed by:
 Name: title
@@ -208,7 +208,7 @@ The overall flow using such architecture involves the following steps:
 11. A user signs a transaction with a Web3 wallet. If a user doesn’t sign a transaction, the extension cancels it by sending a POST request `/cancel-relayed-tx` to a fee relayer.
 12. An extension sends a POST request `/submit-relayed-tx` to a fee relayer to submit a transaction.
 13. A fee relayer signs the transaction and submits it to the OMG Network via the Watcher service. If the fee relayer needs to sign a transaction via HSM, it needs to make a request to a MultiBaas platform first.
-14. Childchain operator creates a block on the OMG Network and submits it to the Ethereum Network.
+14. Childchain operator creates a block on the OMG Network and submits it to the Ethereum network.
 15. After the transaction is confirmed, the user receives a notification and can view the transaction in the Block Explorer.
 
 #### Swimlane diagrams
@@ -355,7 +355,26 @@ Additionally, you may consider using [MultiBaas](https://docs.omg.network/3rd-pa
 
 #### What are the potential threats and liabilities?
 
+The potential threats for Community Points include the following:
+1. Byzantine events that can happen on the OMG Network: [Unchallenged exit](https://docs.omg.network/network/byzantine-conditions#unchallenged_exit), [Invalid block](https://docs.omg.network/network/byzantine-conditions#invalid_block), [Block withholding](https://docs.omg.network/network/byzantine-conditions#block_withholding), [Invalid exit](https://docs.omg.network/network/challenge-exits#invalid_exit), [Non-canonical in-flight exit](https://docs.omg.network/network/challenge-exits#noncanonical_ife), [Invalid in-flight exit challenge](https://docs.omg.network/network/challenge-exits#invalid_ife_challenge), [Invalid Piggyback](https://docs.omg.network/network/challenge-exits#invalid_piggyback). These events are not specific to this particular use case but are worth mentioning due to the technical implementation of the network.
+
+2. The moderator starts manipulating token's governance. Any moderator can behave maliciously and manage community points irresponsibly, e.g. issue more tokens than needed, send a large number of tokens to their friends, purchase a limited number of digital items, etc.
+
+3. The user loses the seed phrase or the private key to a Web3 wallet. The way to manage funds on the Ethereum or any other blockchain network is quite different from traditional banking services, thus security education should be one of the main priorities for Web3 wallets and similar applications.
+
+4. A spam attack on a fee relayer. A group of people can coordinate a spam attack of transactions until the funds dedicated to paying for users' fees are depleted, thus it won't be possible to have free transactions using the client.
+
 #### How will they be mitigated or responded to?
+
+1. The occurrence of any byzantine event should notify users to exit their funds from the OMG Network. However, community points don't have any monetary value and supposed to be used internally, thus any byzantine event won't introduce any financial issues. Also, all of the transactions that happen on the OMG Network are verifiable on the Ethereum network allowing any user to withdraw their funds back safely at any point in time.
+
+2. tbd
+
+3. The OMG Network doesn't have control over users' funds and can't verify the safety measures used by each user. Our team is doing our best to cover the best security practices in various guides and during the onboarding process of all of our services. The current demo application doesn't store any funds, thus reduces the risk of losing your tokens.
+
+4. To prevent funds depletion, the following measures are introduced:
+- The wallet used to cover the fees will be refilled regularly based on a certain threshold.
+- If the fee relayer account doesn't have enough UTXO(s), it will split up the fee change output of the relay transaction.
 
 #### Do the end-users have to be concerned with data availability or monitor the chain for byzantine events?
 
@@ -364,13 +383,6 @@ It's recommended to run a [Watcher service](https://docs.omg.network/watcher/run
 Thus, the end-users don't have to be concerned about data availability or chain monitoring in the following scenarios:
 1. The infrastructure team of defined points system runs at least one instance of a Watcher to provide data availability for their end-users.
 2. The infrastructure team is capable to run their own childhchain in case the OMG Network chain becomes byzantine.
-
-
-### 3.4 Support considerations
-
-#### How OMG handles bugs and issues
-
-#### How to file support tickets and issues
 
 ## 4. Demo vs Production considerations
 
