@@ -372,7 +372,7 @@ The potential threats for Community Points include the following:
 
 1. The occurrence of any byzantine event should notify users to exit their funds from the OMG Network. However, community points don't have any monetary value and supposed to be used internally, thus any byzantine event won't introduce any financial issues. Also, all of the transactions that happen on the OMG Network are verifiable on the Ethereum network allowing any user to withdraw their funds back safely at any point in time.
 
-2. tbd
+2. a mitigation for moderator abuse is to enforce multisig transaction on the Subreddit. This way, a transaction must be signed by M of N signatures of all moderators. This means the problem of security for a particular subreddit is offloaded to the community governance. Other mitigations can be introduced by protocol enforcement via special transaction types.
 
 3. The OMG Network doesn't have control over users' funds and can't verify the safety measures used by each user. Our team is doing our best to cover the best security practices in various guides and during the onboarding process of all of our services. The current demo application doesn't store any funds, thus reduces the risk of losing your tokens.
 
