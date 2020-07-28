@@ -352,10 +352,10 @@ Additionally, you may consider using [MultiBaas](https://docs.omg.network/3rd-pa
 
 ### 3.3 Security considerations
 
-#### Security Model: unpacking trustlessness vs decentralization
+#### trustlessness vs decentralization
 
-- Definition of trustless
-- How plasma chain is not decentralized, but still trust minimized
+Although the network is reliant on the child chain operator to submit merkle root of Plasma transactions into Ethereum, the users have no need to put trust on the operator for the security of their funds. This translates to trade-off for performance and simplicity of transactions. You can learn more about the basics of Plasma fraud proofs [here](todo)
+
 
 #### What are the potential threats and liabilities?
 
