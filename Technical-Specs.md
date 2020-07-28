@@ -355,7 +355,7 @@ Additionally, you may consider using [MultiBaas](https://docs.omg.network/3rd-pa
 
 #### What are the potential threats and liabilities?
 
-#### How will they be mitigated?
+#### How will they be mitigated or responded to?
 
 #### Do the end-users have to be concerned with data availability or monitor the chain for byzantine events?
 
@@ -365,7 +365,6 @@ Thus, the end-users don't have to be concerned about data availability or chain 
 1. The infrastructure team of defined points system runs at least one instance of a Watcher to provide data availability for their end-users.
 2. The infrastructure team is capable to run their own childhchain in case the OMG Network chain becomes byzantine.
 
-#### How to rollback services in response to mass exit?
 
 ### 3.4 Support considerations
 
