@@ -48,7 +48,7 @@ If everything is successful, you will see a new extension in your browser.
 
 You can interact with RCP only on supported subreddits. For this particular demo, these include: `r/OMGnetwork`. If a selected subreddit doesn't support RCP, you will see the following message:
 
-![](https://i.imgur.com/uhXizJo.png)
+![](https://i.imgur.com/UIdT8jY.png)
 
 #### 2. Open the Wallet Client.
 
@@ -88,6 +88,6 @@ After the transaction is confirmed, you will see the status change from `Pending
 
 One of the ways to interact with the current demo is to buy flairs. According to [Reddit mods](https://mods.reddithelp.com/hc/en-us/articles/360010541651-User-Flair#:~:text=Reddit%20Help,of%20knowledge%20someone%20may%20have.), user flair is a special tagging system that creates a visual flag next to the community member's username. It can be used to distinguish trusted community members or highlight specialized areas of knowledge someone may have.
 
-To purchase a flair, open the `Merch` tab, select the desired flair, and click `BUY FLAIR`. This will prompt a popup in your MetaMask extension that you need to confirm. If the purchase is successful, you'll become an owner of the particular flair.
+To purchase a flair, open the `Merch` tab, select the desired flair, and click `BUY FLAIR`. This will prompt a popup in your MetaMask extension that you need to confirm. If the purchase is successful, you'll become the owner of a particular flair.
 
 ![](https://i.imgur.com/ddbDiFI.png)
