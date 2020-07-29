@@ -74,7 +74,7 @@ If you want to make your Reddit username available and searchable to others, you
 
 To send the RCP tokens, fill the amount and the recipient's Reddit username (linked to their Ethereum address), and click `Transfer` as follows:
 
-![](https://i.imgur.com/0PU8uK7.png)
+![](https://i.imgur.com/srxOA8K.png)
 
 #### 6. Confirm a transaction.
 
