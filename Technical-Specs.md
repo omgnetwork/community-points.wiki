@@ -1,20 +1,24 @@
-
-## Community Points Engine
-
-### Developed by:
-Name: title
-
-Name: title
-
-Name: title
-
-Name: title
-
-_Project tracker_: [Github project board](https://github.com/omgnetwork/community-points/projects/1)
-
 ## Table of Contents
 
-...
+- [Table of Contents](#table-of-contents)
+- [1. Introduction](#1-introduction)
+  - [1.1 Overview](#11-overview)
+  - [1.2 Glossary / Terminology](#12-glossary--terminology)
+  - [1.3 Product Requirements](#13-product-requirements)
+  - [1.4 Functional Requirements](#14-functional-requirements)
+- [2. Proposed Solution / Design](#2-proposed-solution--design)
+  - [2.1 Proposed Smart Contract and Transaction Types](#21-proposed-smart-contract-and-transaction-types)
+  - [2.2 Demo Application Architecture Description](#22-demo-application-architecture-description)
+  - [2.2.1 Architecture](#221-architecture)
+  - [2.2.2 Server](#222-server)
+  - [2.2.3 Client](#223-client)
+- [3. Further Considerations](#3-further-considerations)
+  - [3.1 Claim transaction design](#31-claim-transaction-design)
+  - [3.2 Third-party services and platforms considerations](#32-third-party-services-and-platforms-considerations)
+  - [3.3 Cost analysis](#33-cost-analysis)
+  - [3.3 Security considerations](#33-security-considerations)
+- [4. Demo vs Production considerations](#4-demo-vs-production-considerations)
+- [5. Resources](#5-resources)
 
 ## 1. Introduction
 
