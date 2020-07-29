@@ -42,6 +42,10 @@ OCPE - OMG Community Points Engine.
 
 Community Points system - a general term for particular community points, rewards, or tipping system.
 
+Community Points platform - a platform where the Community Points systems is being hosted, such as Reddit.
+
+Community Points server - a server that allows performing fee-less transactions for users of a given Community Points platform.
+
 OMG Network - a Layer 2 scaling solution for the Ethereum network.
 
 Rootchain - the Ethereum network.
@@ -54,9 +58,9 @@ Smart contract - a self-executing contract that is running on a blockchain ne
 
 Mint/minting - an event of issuing/creating new tokens on the Ethereum network.
 
-Karma - 
+Karma - an ERC20 token that can be distributed by the Community Points platform to users on the OMG Network. These tokens allow users to claim points of a given community.
 
-Burn/burning - an event of eliminating existing tokens out of circulation on the Ethereum network.
+Burn/burning - an event of eliminating existing tokens out of circulation on the Ethereum or OMG Network. This event implies that the tokens are sent to the non-recoverable address.
 
 Fee Relay - a method to allow for a third party wallet application to absorb transaction fee for an end-user.
 
@@ -280,7 +284,7 @@ Each user should be able to transfer funds to another user. One should put an am
 
 _History View_
 
-The History View contains a list of transaction history for a token that represents a defined points system, in which the user is currently located (e.g. r/omise_go subreddit).
+The History View contains a list of transaction history for a token that represents a defined points system, in which the user is currently located (e.g. r/OMGnetwork subreddit).
 
 Each transaction item includes:
 - An icon that represents sending or receiving of funds
@@ -332,7 +336,7 @@ We are happy to actively discuss and engage in the design thinking process for t
 1. Simple Claim and Subscription with full compatibility with current OMG Network V1.
 2. Claim and Subscription as special OMG Plasma Framework transaction types.
 
-The following section describes the first approach. The latter one will be outlined in the [next section](#31-claim-transaction-design).
+The following section describes the first approach. The latter one will be outlined in the [third section](#31-claim-transaction-design).
 
 #### Contracts
 
@@ -353,7 +357,7 @@ This is an ERC20 contract for the subreddit points. It should enable the `Distri
 > Note, this contract was designed specifically for a Reddit use case. It may have a different name for another Community Points platform.
 
 ##### Karma Token contract
-This is a representative of Karma. It is an ERC20 token that can be distributed by Community Points platform (e.g. Reddit) to users on the OMG Network. Users can use the received Karma to create a "Claim" transaction to receive community points.
+This is a representative of Karma. It is an ERC20 token that can be distributed by the Community Points platform (e.g. Reddit) to users on the OMG Network. Users can use the received Karma to create a "Claim" transaction to receive points of a given community (e.g. subreddit points).
 
 ##### Subscription Token contract
 Instead of having an expiration date on each subscription, we use a simpler design where a subscription token represents the subscription status of a certain period. For instance, there can be a subscription token representing the subscription of January 2020. Proof of ownership of the token shows the subscription status.
@@ -374,7 +378,7 @@ Community Points platform (e.g. Reddit) should from time to time (or on-demand) 
 
 ##### User Claiming community points
 
-With the Karma given by Community Points platform, the user can ask for an atomic swap transaction as the claim of the subreddit point. The server generating the transaction would provide the transaction with the community points according to the percentage of the amount Karma and the total Karma of the distribution round.
+With the Karma given by Community Points platform, the user can ask for an atomic swap transaction as the claim of the community points. The server generating the transaction would provide the transaction with the community points according to the percentage of the amount Karma and the total Karma of the distribution round.
 
 After the transaction is generated, both the user and Community Points server would sign the transaction then submit it to the OMG Network.
 
@@ -407,7 +411,7 @@ Additionally, you may consider using [MultiBaas](https://docs.omg.network/3rd-pa
 
 #### Trustlessness vs decentralization
 
-Although the network is reliant on the child chain operator to submit the Merkle root of Plasma transactions into Ethereum, the users do not need to put trust in the operator for the security of their funds. This translates to trade-off for performance and simplicity of transactions. You can learn more about the basics of Plasma fraud proofs [here](todo).
+Although the network is reliant on the child chain operator to submit the Merkle root of Plasma transactions into Ethereum, the users do not need to put trust in the operator for the security of their funds. This translates to trade-off for the performance and simplicity of transactions. You can learn more about the basics of Plasma fraud proofs [here](todo).
 
 #### What are the potential threats and liabilities?
 
@@ -424,7 +428,7 @@ The potential threats for Community Points include the following:
 
 1. The occurrence of any unchallenged byzantine event should notify users to exit their funds from the OMG Network. Backend services could be introduced in a manner that automatically gets the clients to sign an exit transaction, requiring no manual operation from users themselves. All of the transactions that happen on the OMG Network are verifiable on the Ethereum network allowing any user to withdraw their funds back safely at any point in time.
 
-2. Mitigation for moderator abuse is to enforce a multisig transaction on the Subreddit. This way, a transaction must be signed by M of N signatures of all moderators. This means the problem of security for a particular subreddit is offloaded to community governance. Other mitigations can be introduced by protocol enforcement via special transaction types.
+2. Mitigation for moderator abuse is to enforce a multisig transaction on the Community Points platform. This way, a transaction must be signed by M of N signatures of all moderators. This means the problem of security for a particular community is offloaded to community governance. Other mitigations can be introduced by protocol enforcement via special transaction types.
 
 3. The OMG Network doesn't have control over users' funds and can't verify the safety measures used by each user. Our team is doing our best to cover the best security practices in various guides and during the onboarding process of all of our services. The current demo application doesn't store any funds, thus reduces the risk of losing your tokens.
 
@@ -440,7 +444,7 @@ Thus, the end-users don't have to be concerned about data availability or chain 
 1. The infrastructure team of defined points system runs at least one instance of a Watcher to provide data availability for their end-users.
 2. The infrastructure team is capable to run their own childhchain in case the OMG Network chain becomes byzantine.
 
-We offer OMG Watcher on Mainnet as a public service that anyone can use. However, it is recommended that each entity that does not wish to trust OMG as a chain operator should run their own Watcher. In this case, the Watcher node can be managed by the community platform provider like Reddit itself, a Blockchain node service provider, or self-hosted via the core community members. Light client implementation may also be a possible option for end-users.
+We offer OMG Watcher on Mainnet as a public service that anyone can use. However, it is recommended that each entity that does not wish to trust OMG as a chain operator should run their own Watcher. In this case, the Watcher node can be managed by the community platform provider like Reddit itself, a Blockchain node service provider, or self-hosted via the core community members. A light client implementation may also be a possible option for end-users.
 
 ## 4. Demo vs Production considerations
 
