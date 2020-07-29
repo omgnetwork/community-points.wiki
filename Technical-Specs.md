@@ -140,7 +140,7 @@ We try to balance implementation complexity with the necessary trustlessness req
 
 We are happy to actively discuss and engage in design thinking process for the token transaction that fascilitates claims and subscriptions as outlined here.
 
-//TODO - Gerhard comment: I think it be good expand a little bit more on the options.
+_//TODO - Gerhard comment: I think it be good expand a little bit more on the options_
 
 1. Simple Claim and Subscription with full compatibility with current OMG Network V1
 2. Claim and Subscription as special OMG Plasma Framework transaction types
