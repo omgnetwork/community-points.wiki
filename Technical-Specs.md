@@ -1,17 +1,16 @@
 ## Table of Contents
 
-- [Table of Contents](#table-of-contents)
 - [1. Introduction](#1-introduction)
   - [1.1 Overview](#11-overview)
   - [1.2 Glossary / Terminology](#12-glossary--terminology)
   - [1.3 Product Requirements](#13-product-requirements)
   - [1.4 Functional Requirements](#14-functional-requirements)
 - [2. Proposed Solution / Design](#2-proposed-solution--design)
-  - [2.1 Proposed Smart Contract and Transaction Types](#21-proposed-smart-contract-and-transaction-types)
-  - [2.2 Demo Application Architecture Description](#22-demo-application-architecture-description)
-  - [2.2.1 Architecture](#221-architecture)
-  - [2.2.2 Server](#222-server)
-  - [2.2.3 Client](#223-client)
+  - [2.1 Demo Application Architecture](#21-demo-application-architecture)
+  - [2.1.1 Architecture](#211-architecture)
+  - [2.1.2 Server](#212-server)
+  - [2.1.3 Client](#213-client)
+  - [2.2 Proposed Smart Contract and Transaction Types](#22-proposed-smart-contract-and-transaction-types)
 - [3. Further Considerations](#3-further-considerations)
   - [3.1 Claim transaction design](#31-claim-transaction-design)
   - [3.2 Third-party services and platforms considerations](#32-third-party-services-and-platforms-considerations)
@@ -138,18 +137,7 @@ The proposed solution fulfills the following security criteria:
 
 ## 2. Proposed Solution / Design 
 
-### 2.1 Proposed Smart Contract and Transaction Types
-
-We try to balance implementation complexity with the necessary trustlessness requirement as outlined in the specs. However, tokenomics is a complex topic that requires a substantial amount of iterative design process. For the purpose of this application, we will treat claiming and subscription processes as a black box, while offering 2 design choices that Community Points can take into production with sample code for demonstration purposes. Each solution design makes tradeoffs in cost, complexity and feature requirements
-
-We are happy to actively discuss and engage in the design thinking process for the token transaction that facilitates claims and subscriptions as outlined here:
-
-_//TODO - Gerhard comment: I think it be good expand a little bit more on the options_
-
-1. Simple Claim and Subscription with full compatibility with current OMG Network V1. Reference: [demo design](https://github.com/omgnetwork/community-points/wiki/Reddit-community-point-demo-design).
-2. Claim and Subscription as special OMG Plasma Framework transaction types. Reference: [special transaction types](https://github.com/omgnetwork/community-points/wiki/Reddit-point-on-ALD).
-
-### 2.2 Demo Application Architecture Description
+### 2.1 Demo Application Architecture
 
 ![Demo application architecture](https://user-images.githubusercontent.com/20870134/88538064-e790e480-d038-11ea-9185-e2123e8898d5.png)
 
@@ -200,7 +188,7 @@ Treasury management is difficult to achieve on a public blockchain, especially f
 
 This is the settlement layer of community points transactions as well as how the OCPE maintains its trustlessness guarantees. You can read more about the Plasma protocol [here](https://docs.omg.network/network/blockchain-design).
 
-### 2.2.1 Architecture
+### 2.1.1 Architecture
 
 #### Application Flow
 
@@ -231,7 +219,7 @@ The overall flow using such architecture involves the following steps:
 
 ![Fee-less transaction](https://user-images.githubusercontent.com/20870134/88538053-e364c700-d038-11ea-8d5c-f5863a5d7e3e.png)
 
-### 2.2.2 Server
+### 2.1.2 Server
 
 #### Fee Relayer API
 
@@ -276,7 +264,7 @@ _Attributes:_
 |:---------- |:-------- |:-------- |:------------------------------------------ |
 | tx         | tx       | Yes      | Transaction body                           |
 
-### 2.2.3 Client
+### 2.1.3 Client
 
 #### Views
 
@@ -335,9 +323,64 @@ _Notification Views_
 
 ![](https://i.imgur.com/AqBg6QD.png)
 
-#### Platform Consideration
+### 2.2 Proposed Smart Contract and Transaction Types
 
-It's recommended to use Chrome and Brave browsers, however, other Chromium-based browsers may work.
+We try to balance implementation complexity with the necessary trustlessness requirement as outlined in the specs. However, tokenomics is a complex topic that requires a substantial amount of iterative design process. For the purpose of this application, we will treat claiming and subscription processes as a black box, while offering 2 design choices that Community Points can take into production with sample code for demonstration purposes. Each solution design makes tradeoffs in cost, complexity and feature requirements
+
+We are happy to actively discuss and engage in the design thinking process for the token transaction that facilitates claims and subscriptions as outlined here:
+
+1. Simple Claim and Subscription with full compatibility with current OMG Network V1.
+2. Claim and Subscription as special OMG Plasma Framework transaction types.
+
+The following section describes the first approach. The latter one will be outlined in the [next section](#31-claim-transaction-design).
+
+#### Contracts
+
+The current design consists of 4 contracts:
+- Distribution
+- Subreddit Point
+- Karma token
+- Subscription Token
+
+##### Distribution contract
+This contract holds the main logic to decide how many community points (e.g. subreddit points) should be distributed on each round. This contract mints the community points according to the formula in this contract.
+
+For each round, it records the `baseSupply` and `availablePoints`. `baseSupply` is an integer that decreases a certain percentage on each round. The `availablePoints` is the amount of points that can be distributed on a certain round. `availablePoints` equals to `baseSupply` + 50% of the burned points on the previous round.
+
+##### Subreddit Point contract
+This is an ERC20 contract for the subreddit points. It should enable the `Distribution contract` to mint community points on each round.
+
+> Note, this contract was designed specifically for a Reddit use case. It may have a different name for another Community Points platform.
+
+##### Karma Token contract
+This is a representative of Karma. It is an ERC20 token that can be distributed by Community Points platform (e.g. Reddit) to users on the OMG Network. Users can use the received Karma to create a "Claim" transaction to receive community points.
+
+##### Subscription Token contract
+Instead of having an expiration date on each subscription, we use a simpler design where a subscription token represents the subscription status of a certain period. For instance, there can be a subscription token representing the subscription of January 2020. Proof of ownership of the token shows the subscription status.
+
+This simplifies the timing issue on Layer 1 and Layer 2. Also, this enables the possibility of using an ERC20 token to represent subscription and do it on the current version of the OMG Network.
+
+#### User Flow
+
+![Reddit community point user flow](https://i.imgur.com/NTjmbnl.jpg)
+
+##### Initiate next distribution round
+
+This flow would be initiated by the community owner. It should call a `Distribution` contract to start the next round. Inside the `Distribution` contract it will auto call the `SubredditPoint` contract to mint the token according to the total available points of the next round.
+
+##### Distribute Karma to user
+
+Community Points platform (e.g. Reddit) should from time to time (or on-demand) mint Karma token (ERC20) on the Ethereum and deposit it to the OMG Network. Community Points platform should send karma to its users according to their activities on the platform.
+
+##### User Claiming community points
+
+With the Karma given by Community Points platform, the user can ask for an atomic swap transaction as the claim of the subreddit point. The server generating the transaction would provide the transaction with the community points according to the percentage of the amount Karma and the total Karma of the distribution round.
+
+After the transaction is generated, both the user and Community Points server would sign the transaction then submit it to the OMG Network.
+
+##### User subscribes to a periodical (e.g. monthly) subscription
+
+The community owner would deploy and mint the subscription token contract every certain period. After that, the subscription token would be deposited to the OMG Network. For the user to subscribe, the user can ask for an atomic swap transaction that swaps the community points to the subscription token.
 
 ## 3. Further Considerations
 
@@ -415,7 +458,6 @@ The demo as outlined in this document may be considered a minimum viable product
 - [Contracts Audits](https://docs.omg.network/security/audits)
 - Load Test Results
 - Tests: [contracts](https://github.com/omgnetwork/community-points/tree/master/contracts/test), [fee-relayer](https://github.com/omgnetwork/community-points/tree/master/fee-relayer/test) 
-- Errors/Logging/Alerts
 - [FAQ](https://github.com/omgnetwork/community-points/wiki/FAQ)
 - [User Guide](https://github.com/omgnetwork/community-points/wiki/User-Guide)
 - Moderator Guides: [MultiBaas General](https://docs.omg.network/3rd-party/multibaas), [MultiBaas Reddit](https://github.com/omgnetwork/community-points/wiki/Moderator-Guide)
