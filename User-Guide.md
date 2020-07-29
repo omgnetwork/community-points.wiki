@@ -6,6 +6,7 @@ You should use this guide if you need to accomplish one of the following goals:
 - Receive RCP tokens on the OMG Network.
 - View the balance of your RCP tokens on the OMG Network in your browser.
 - View the history of RCP transactions.
+- Buy a flare.
 
 ### Prerequisites
 
@@ -13,15 +14,15 @@ You should use this guide if you need to accomplish one of the following goals:
 2. [MetaMask](https://docs.omg.network/3rd-party/metamask) extension.
 3. Basic understanding of [Ethereum](https://ethereum.org/en/) blockchain.
 
-### Wallet Client Setup
+### Reddit Wallet Setup
 
-Before you can interact with RCP tokens, you need to install a Wallet Client (browser extension) that allows making transactions on the OMG Network.
+Before you can interact with RCP tokens, you need to install a Reddit Wallet browser extension that allows making transactions on the OMG Network.
 
 To install the client, use the following steps:
 
 #### 1. Download the latest release of the wallet. 
 
-Due to time constraints, the demo application wasn't published on the Chrome Web Store, so you need to download and install the extension manually. Please use [the official repository](https://github.com/omgnetwork/community-points/releases) that contains the latest release. The file needed will have `Release_RELEASE_VERSION_NAME.zip` name where `RELEASE_VERSION_NAME` is the name of the latest stable release (e.g. `v1.0.0`).
+Due to time constraints, the demo application wasn't published on the Chrome Web Store, so you need to download and install the extension manually. You can find and download the latest release from [the official repository](https://github.com/omgnetwork/community-points/releases). The file needed will have `Release_RELEASE_VERSION_NAME.zip` name where `RELEASE_VERSION_NAME` is the name of the latest stable release (e.g. `v1.0.0`).
 
 ![](https://i.imgur.com/5bmQFz5.png)
 
@@ -45,7 +46,7 @@ If everything is successful, you will see a new extension in your browser.
 
 #### 1. Open a subreddit that supports Reddit Community Points. 
 
-You can interact with RCP only on supported subreddits. For this particular demo, these include: `omise_go`. If a selected subreddit doesn't support RCP, you will see the following message:
+You can interact with RCP only on supported subreddits. For this particular demo, these include: `r/OMGnetwork`. If a selected subreddit doesn't support RCP, you will see the following message:
 
 ![](https://i.imgur.com/uhXizJo.png)
 
@@ -59,11 +60,11 @@ There are two ways to open the Wallet Client:
 
 #### 3. Connect with the MataMask.
 
-When you open the wallet the first time, you'll be prompted to connect with the Metamask. Click the `Connect` button in the opened popup. If you can't see it, select the Metamask icon in the top corner of your browser.
+When you open the wallet the first time, you'll be prompted to connect with the MetaMask. Click the `Connect` button in the opened popup. If you can't see it, select the MetaMask icon in the top corner of your browser.
 
 After establishing the connection, you'll see the following application:
 
-![](https://i.imgur.com/y5BaMub.png)
+![](https://i.imgur.com/DnOYdyK.png)
 
 #### 4. Publish your ETH address.
 
@@ -73,12 +74,20 @@ If you want to make your Reddit username available and searchable to others, you
 
 To send the RCP tokens, fill the amount and the recipient's Reddit username (linked to their Ethereum address), and click `Transfer` as follows:
 
-![](https://i.imgur.com/LNhzIg9.png)
+![](https://i.imgur.com/0PU8uK7.png)
 
 #### 6. Confirm a transaction.
 
-The transaction will prompt a confirmation in Metamask and will be placed in the wallet's history. Note, you won't be able to make another transaction until your current transaction hasn't changed the status to `Confirmed`. This time is required to create a new block on the OMG Network and can take a few seconds.
+The transaction will prompt a confirmation in MetaMask and will be placed in the wallet's history. Note, you won't be able to make another transaction until your current transaction hasn't changed the status to `Confirmed`. This time is required to create a new block on the OMG Network and can take a few seconds.
 
-![](https://i.imgur.com/xCC29jF.png)
+![](https://i.imgur.com/7BFoogu.png)
 
 After the transaction is confirmed, you will see the status change from `Pending` (yellow) to `Confirmed` (green).
+
+### RCP Flare Purchase
+
+One of the ways to interact with the current demo is to buy flairs. According to [Reddit mods](https://mods.reddithelp.com/hc/en-us/articles/360010541651-User-Flair#:~:text=Reddit%20Help,of%20knowledge%20someone%20may%20have.), user flair is a special tagging system that creates a visual flag next to the community member's username. It can be used to distinguish trusted community members or highlight specialized areas of knowledge someone may have.
+
+To purchase a flair, open the `Merch` tab, select the desired flair, and click `BUY FLAIR`. This will prompt a popup in your MetaMask extension that you need to confirm. If the purchase is successful, you'll become an owner of the particular flair.
+
+![](https://i.imgur.com/ddbDiFI.png)
