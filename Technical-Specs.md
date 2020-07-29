@@ -10,7 +10,7 @@
   - [2.1.1 Architecture](#211-architecture)
   - [2.1.2 Server](#212-server)
   - [2.1.3 Client](#213-client)
-  - [2.2 Proposed Smart Contract and Transaction Types](#22-proposed-smart-contract-and-transaction-types)
+  - [2.2 Proposed Smart Contracts](#22-proposed-smart-contracts)
 - [3. Further Considerations](#3-further-considerations)
   - [3.1 Claim transaction design](#31-claim-transaction-design)
   - [3.2 Third-party services and platforms considerations](#32-third-party-services-and-platforms-considerations)
@@ -323,7 +323,7 @@ _Notification Views_
 
 ![](https://i.imgur.com/AqBg6QD.png)
 
-### 2.2 Proposed Smart Contract and Transaction Types
+### 2.2 Proposed Smart Contracts
 
 We try to balance implementation complexity with the necessary trustlessness requirement as outlined in the specs. However, tokenomics is a complex topic that requires a substantial amount of iterative design process. For the purpose of this application, we will treat claiming and subscription processes as a black box, while offering 2 design choices that Community Points can take into production with sample code for demonstration purposes. Each solution design makes tradeoffs in cost, complexity and feature requirements
 
@@ -407,7 +407,7 @@ Additionally, you may consider using [MultiBaas](https://docs.omg.network/3rd-pa
 
 #### Trustlessness vs decentralization
 
-Although the network is reliant on the child chain operator to submit the Merkle root of Plasma transactions into Ethereum, the users do not need to put trust in the operator for the security of their funds. This translates to trade-off for performance and simplicity of transactions. You can learn more about the basics of Plasma fraud proofs [here](todo)
+Although the network is reliant on the child chain operator to submit the Merkle root of Plasma transactions into Ethereum, the users do not need to put trust in the operator for the security of their funds. This translates to trade-off for performance and simplicity of transactions. You can learn more about the basics of Plasma fraud proofs [here](todo).
 
 #### What are the potential threats and liabilities?
 
@@ -460,5 +460,5 @@ The demo as outlined in this document may be considered a minimum viable product
 - Tests: [contracts](https://github.com/omgnetwork/community-points/tree/master/contracts/test), [fee-relayer](https://github.com/omgnetwork/community-points/tree/master/fee-relayer/test) 
 - [FAQ](https://github.com/omgnetwork/community-points/wiki/FAQ)
 - [User Guide](https://github.com/omgnetwork/community-points/wiki/User-Guide)
-- Moderator Guides: [MultiBaas General](https://docs.omg.network/3rd-party/multibaas), [MultiBaas Reddit](https://github.com/omgnetwork/community-points/wiki/Moderator-Guide)
+- [Moderator Guide](https://github.com/omgnetwork/community-points/wiki/Moderator-Guide)
 - [Deployment Guide](https://github.com/omgnetwork/community-points/tree/master/client)
