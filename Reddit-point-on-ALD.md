@@ -1,18 +1,16 @@
 # Reddit Point on ALD
 
-**STILL HEAVILY WIP**
-
-This document provides potential design to have a more trust-less reddit point system leveraging the ALD (abstract layer design) of the plasma framework on OMG network.
+This document provides potential design to have a more trust-less reddit point system leveraging the [ALD (abstract layer design)](https://docs.google.com/document/d/1PSxLnMskjqje4MksmW2msSSg-GtZoBSMNYey9nEDvt8/edit) of the plasma framework on OMG network. For more details on ALD documents, please refer to the [integration doc](https://github.com/omgnetwork/plasma-contracts/blob/master/plasma_framework/docs/integration-docs/integration-doc.md) and some [other design explanations](https://github.com/omgnetwork/plasma-contracts/tree/master/plasma_framework/docs/design).
 
 ## States Analysis
-### Layer 1 generated state data to be in Layer 2
+### Layer 1 generated global state data to be in Layer 2
 
-By analyzing the reddit contract and its description, we would need some of the following states to be able to be described in our layer 2 system:
+By analyzing the [original community point contracts](https://github.com/omgnetwork/reddit-point-contracts) and its description, we would need some of the following states to be able to be described in our layer 2 system:
 - Total available point per distribution round
 - Total Karma per distribution round
 - Root chain timestamp for a child chain block number: we need relative time for subsciption
 
-To enable this, we would need new vault to support "deposit" those states as an output in the OMG network. The data correctness would be directly verified in L1 contract. Anyone should be able to act as the oracle to inject those state from L1 to L2.
+To enable this, we would need new vault to support "deposit" those states as an output in the OMG network. By deposit it means to inject the sate from layer 1 to layer 2. The data correctness would be directly verified in L1 contract (Vault contract). Anyone should be able to act as the oracle to inject those global states from L1 to L2.
 
 ### Layer 2 token state
 
@@ -29,20 +27,20 @@ For Karma and Subreddit Point it is quite simple and standard. It will be using 
 
 However, the subscription would be more complex:
 - output type
-- subscription manager address (to make things simple, we will assume it is some sort of subscription provided by subreddit and reuse subreddit oracle service address for this)
+- subscription manager address (to make things simple, we will assume it is some sort of subscription provided by community point platform and reuse community Points oracle service oracle service address for this)
 - subscriber
 - expiration date
 
 All of them would be with special output type instead of reusing the output type used for ERC20 transfer. The reason is that we would like to restrict the usage of those output to specific tx type that has the customized rules. Note that in this design, we would need 2 output types for subreddit point while only 1 output type is need for Karma and 1 for subscription. The reason of having 2 output types for subreddit is to differentiate the output minted and owned by the oracle service and the output already transferred to the user. This allow restriction on the claim tx and release the restriction on transfer. For transfer, we can reuse the same output type as normal ERC20 transfer would do.
 
 ## Actors
-1. Reddit: the Reddit platform
+1. Community Points platform: a platform where the Community Points systems is being hosted, such as Reddit.
 1. User: the normal reddit user
-1. Subreddit oracle service: the service that can sign off the global state in L2. However, it has to follow the ALD restricted transaction rules. So it is just an oracle that is acting as a global state viewer and provider.
+1. Community Points oracle service: the service that can sign off the global state in L2. However, it has to follow the ALD restricted transaction rules. So it is just an oracle that is acting as a global state viewer, checker, and provider.
 
 ## Actions
 
-Most actions will be represented by atomic swap of fungible tokens with some addition rules using the new states from layer 1.
+Most actions will be represented by atomic swap of fungible tokens with some addition rules using the new states from layer 1. The following doc would assumes the new transaction follows [Generic Transaction format of ALD](https://github.com/omgnetwork/plasma-contracts/blob/master/plasma_framework/docs/integration-docs/integration-doc.md#generic-transaction-format).
 
 ### Claim
 
@@ -50,7 +48,7 @@ We will have a new tx type for the claim tx.
 
 The claim tx need the following inputs:
 1. Karma points owned by the user
-1. Subreddit points owned by subreddit oracle service with the special output type
+1. Subreddit points owned by community points oracle service with the special output type
 1. OMG network fee input
 
 Also with the following outputs:
@@ -61,10 +59,10 @@ In the `txData` part, it should reference to that L1 state being "deposit"-ed:
 1. Total available point per distribution round
 1. Total Karma per distribution round
 
-A valid claim tx should have the tx signed by the Karma point owner, subreddit point owner and the fee input owner. The claim tx type has the rule of it should follow the distributed rate. The input Karma and the exchanged subreddit point should be following the rate decided by the total available point and total Karma.
+A valid claim tx should have the tx signed by the Karma point owner (User), subreddit point owner (community points oracle service) and the fee input owner. The claim tx type has the rule of it should follow the distributed rate. The input Karma and the exchanged subreddit point should be following the rate decided by the total available point and total Karma. Watcher would report byzantine events if there exist the tx that does not follow the distributed rate of karma <> subreddit point.
 
 ### Transfer
-This would same as normal ERC20. User can transfer the received subreddit points. 
+This would same as normal ERC20. User can transfer the received subreddit points.
 Note that the user can create a transfer to update the inclusion timestamp of the subreddit output. This can make his/her subscription starting with a latest date. See the following `Subscribe` section for more detail.
 
 ### Subscribe
@@ -78,7 +76,7 @@ It would have the following outputs:
 1. subreddit point transferred to a burning address
 1. subscription token transferred to the user, with an expiration date (to the granularity of day)
 
-The `txData` should include a root chain "time" that link to child chain blknum that is equal or less than the blknum of the subreddit point input. That would be act as the subscription start date. Since the granularity is to the level of day, the user can submit a transaction first bump the subreddit point inclusion date and then refer to the latest root chain "time".
+The `txData` should include a root chain "time" that link to child chain blknum that is equal or less than the blknum of the subreddit point input. That would be act as the subscription start date. Since the granularity is to the level of day, the user can submit a transfer transaction to the user him/herself first to bump the subreddit point inclusion date and then refer to the latest root chain "time".
 
 A valid subscription tx should have the tx signed by the subreddit point owner, the subreddit oracle service (acting subscription manager). As for implementation, we could let the spending condition of the subreddit point input to check both signatures.
 
