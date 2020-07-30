@@ -389,13 +389,6 @@ The community owner would deploy and mint the subscription token contract every 
 
 The current implementation is based on the design outlined above. The demo represents a script that mints KARMA and RCP tokens (community points), deposits them to the OMG Network, and performs an atomic swap allowing a user to claim RCP.
 
-There are a few things to consider if you want to use the script in production:
-- For simplicity purposes, the Karma and RCP tokens can be minted by anyone. In production KARMA tokens should be minted by the contract owner only, RCP tokens may be minted by the correspondent Community Points moderator (e.g. subreddit admin). This can be changed in configurations.
-- The amount in UTXO(s) used for KARMA and RCP inputs should match the exact amount of tokens you want to swap. This is due to the limitation of 4 inputs and 4 outputs on the OMG Network. In production, you should merge or split UTXO(s) to get the exact amount needed in the claim atomic swap.
-- The demo mints KARMA and RCP tokens on demand when the script is starting. In production, the owner of the corresponding tokens may mint tokens beforehand.
-- The demo was tested on Ropsten and Rinkeby environments only due to time constraints and Ethereum network congestions on the Mainnet.
-- The demo includes a deposit of a fee token to the OMG Network to cover the fee costs for the distributor. Note, the fee token on the Mainnet is OMG, on Ropsten and Rinkeby - ETH.
-
 ##### Actors
 
 The current demo includes the following actors:
@@ -428,9 +421,21 @@ Here’s [an example](https://blockexplorer.ropsten.v1.omg.network/transaction/0
 
 ![](https://i.imgur.com/b31mGJs.png)
 
+##### Production considerations:
+
+There are a few things to consider if you want to use the script in production:
+- For simplicity purposes, the Karma and RCP tokens can be minted by anyone. In production, KARMA tokens should be minted by the contract owner only, Community Points tokens (e.g. RCP tokens) may be minted by the correspondent Community Points moderator (e.g. subreddit admin). This can be changed in configurations.
+- The keys for user and Community Points engine (e.g. Subreddit server) are generated within the application, which is sufficient only for demo purposes.
+- The amount in UTXO(s) used for KARMA and RCP inputs should match the exact amount of tokens you want to swap. This is due to the limitation of 4 inputs and 4 outputs on the OMG Network. In production, you should merge or split UTXO(s) to get the exact amount needed in the claim atomic swap.
+- The demo mints KARMA and RCP tokens on demand when the script is starting. In production, the owner of the corresponding tokens may mint tokens beforehand.
+- The demo was tested on Ropsten and Rinkeby environments only due to time constraints and Ethereum network congestions on the Mainnet.
+- The demo includes a deposit of a fee token to the OMG Network to cover the fee costs for the distributor. Note, the fee token on the Mainnet is OMG, on Ropsten and Rinkeby - ETH.
+
 ## 3. Further Considerations
 
 ### 3.1 Claim Transaction Design Improvements
+
+The proposed implementation of claim transactions could be significantly improved with the introduction of special transaction types. You can read a high-level overview of the potential implementation in [this document](https://github.com/omgnetwork/community-points/wiki/Reddit-point-on-ALD). Note, this is only a theoretical concept and hasn't been tested on any environment yet.
 
 ### 3.2 Third-party Services
 
