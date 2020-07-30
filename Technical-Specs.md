@@ -7,16 +7,16 @@
   - [1.4 Functional Requirements](#14-functional-requirements)
 - [2. Proposed Solution / Design](#2-proposed-solution--design)
   - [2.1 Demo Application Architecture](#21-demo-application-architecture)
-  - [2.1.1 Architecture](#211-architecture)
+  - [2.1.1 Application Flow & Diagrams](#211-application-flow--diagrams)
   - [2.1.2 Server](#212-server)
   - [2.1.3 Client](#213-client)
-  - [2.2 Proposed Smart Contracts](#22-proposed-smart-contracts)
+  - [2.2 Proposed Contracts Design](#22-proposed-contracts-design)
 - [3. Further Considerations](#3-further-considerations)
-  - [3.1 Claim transaction design](#31-claim-transaction-design)
-  - [3.2 Third-party services and platforms considerations](#32-third-party-services-and-platforms-considerations)
-  - [3.3 Cost analysis](#33-cost-analysis)
-  - [3.3 Security considerations](#33-security-considerations)
-- [4. Demo vs Production considerations](#4-demo-vs-production-considerations)
+  - [3.1 Claim Transaction Design Improvements](#31-claim-transaction-design-improvements)
+  - [3.2 Third-party Services](#32-third-party-services)
+  - [3.3 Cost Analysis](#33-cost-analysis)
+  - [3.3 Security Considerations](#33-security-considerations)
+- [4. Demo vs Production Considerations](#4-demo-vs-production-considerations)
 - [5. Resources](#5-resources)
 
 ## 1. Introduction
@@ -42,7 +42,7 @@ OCPE - OMG Community Points Engine.
 
 Community Points system - a general term for particular community points, rewards, or tipping system.
 
-Community Points platform - a platform where the Community Points systems is being hosted, such as Reddit.
+Community Points platform - a platform where Community Points system is being hosted, such as Reddit.
 
 Community Points server - a server that allows performing fee-less transactions for users of a given Community Points platform.
 
@@ -145,7 +145,7 @@ The proposed solution fulfills the following security criteria:
 
 ![Demo application architecture](https://user-images.githubusercontent.com/20870134/88538064-e790e480-d038-11ea-9185-e2123e8898d5.png)
 
-#### Community Points Engine Client
+#### Community Points Client
 
 We are utilizing Web as the platform of choice for this demonstration due to the simplicity of integration with current ecosystem tooling. The currently supported browsers are Brave and Chrome.
 
@@ -164,7 +164,7 @@ A browser extension is the easiest way to deploy and develop as a PoC. The Point
 
 Our extension demonstrates how community points functionality can be introduced in a manner that is abstracted away from typical Blockchain usability, thus allows end-user to retain the same experience as community points transactions on regular Web2.0
     
-#### Community Platform: Reddit
+#### Community Points Platform: Reddit
 
 The Community Points Engine runs on top of an existing community points platform. In our case, we leverage Reddit's public  APIs for the following functions:
 
@@ -172,7 +172,7 @@ The Community Points Engine runs on top of an existing community points platform
 
 2. *Online items purchases*: we rely on authenticated API to fetch and redeem online items of each user. In this case, a user on our platform can burn points in exchange for premium flairs.
 
-#### Community Points Engine Server
+#### Community Points Server
 
 The server-side of the Community Points Engine is where most of the complexity is handled. The server consists of multiple horizontally scaled Node.js services connected to a relational database. The services can perform the following features:
 
@@ -182,7 +182,7 @@ The server-side of the Community Points Engine is where most of the complexity i
 
 3. *Cloud-based HSM module*: Given that compromised private keys can have catastrophic consequences for operators. We ensure that different key management schemes and standards are possible. High throughput hot wallet transactors like fee relayers are best managed on a Cloud-based hardware security module to be compliant with enterprise best practices. This implementation utilizes the MultiBaaS module along with Azure Vault.
 
-We support modern operational standards and run this application inside Docker container, orchestrated on Kubernetes with Google Cloud as the deployment target. However, infrastructure requirements can change based on client's demand.
+We support modern operational standards and run this application inside Docker container, orchestrated on Kubernetes with Google Cloud as the deployment target. However, infrastructure requirements can change based on the client's demand.
 
 #### Admin/Moderator Dashboard
 
@@ -192,7 +192,7 @@ Treasury management is difficult to achieve on a public blockchain, especially f
 
 This is the settlement layer of community points transactions as well as how the OCPE maintains its trustlessness guarantees. You can read more about the Plasma protocol [here](https://docs.omg.network/network/blockchain-design).
 
-### 2.1.1 Architecture
+### 2.1.1 Application Flow & Diagrams
 
 #### Application Flow
 
@@ -213,7 +213,7 @@ The overall flow using such architecture involves the following steps:
 14. Childchain operator creates a block on the OMG Network and submits it to the Ethereum network.
 15. After the transaction is confirmed, the user receives a notification and can view the transaction in the Block Explorer.
 
-#### Swimlane diagrams
+#### Swimlane Diagrams
 
 1. _Display username and balance_
 
@@ -327,18 +327,17 @@ _Notification Views_
 
 ![](https://i.imgur.com/AqBg6QD.png)
 
-### 2.2 Proposed Smart Contracts
+### 2.2 Proposed Contracts Design
 
-We try to balance implementation complexity with the necessary trustlessness requirement as outlined in the specs. However, tokenomics is a complex topic that requires a substantial amount of iterative design process. For the purpose of this application, we will treat claiming and subscription processes as a black box, while offering 2 design choices that Community Points can take into production with sample code for demonstration purposes. Each solution design makes tradeoffs in cost, complexity and feature requirements
+We try to balance implementation complexity with the necessary trustlessness requirement as outlined in the specs. However, tokenomics is a complex topic that requires a substantial amount of iterative design process. For the purpose of this application, we will treat claiming and subscription processes as a black box, while offering 2 design choices that Community Points can take into production with sample code for demonstration purposes. Each solution design makes tradeoffs in cost, complexity, and feature requirements.
 
-We are happy to actively discuss and engage in the design thinking process for the token transaction that facilitates claims and subscriptions as outlined here:
-
+The proposed solutions to facilitate claims and subscriptions include:
 1. Simple Claim and Subscription with full compatibility with current OMG Network V1.
 2. Claim and Subscription as special OMG Plasma Framework transaction types.
 
-The following section describes the first approach. The latter one will be outlined in the [third section](#31-claim-transaction-design).
+The following section describes the first approach. The latter one will be outlined in the [third section](#31-claim-transaction-design-improvements).
 
-#### Contracts
+#### 2.2.1 Smart Contracts
 
 The current design consists of 4 contracts:
 - Distribution
@@ -364,7 +363,7 @@ Instead of having an expiration date on each subscription, we use a simpler desi
 
 This simplifies the timing issue on Layer 1 and Layer 2. Also, this enables the possibility of using an ERC20 token to represent subscription and do it on the current version of the OMG Network.
 
-#### User Flow
+#### 2.2.2 User Flow
 
 ![Reddit community point user flow](https://i.imgur.com/NTjmbnl.jpg)
 
@@ -386,11 +385,15 @@ After the transaction is generated, both the user and Community Points server wo
 
 The community owner would deploy and mint the subscription token contract every certain period. After that, the subscription token would be deposited to the OMG Network. For the user to subscribe, the user can ask for an atomic swap transaction that swaps the community points to the subscription token.
 
+#### 2.2.3 Claim Transaction Demo
+
+tbd
+
 ## 3. Further Considerations
 
-### 3.1 Claim transaction design
+### 3.1 Claim Transaction Design Improvements
 
-### 3.2 Third-party services and platforms considerations
+### 3.2 Third-party Services
 
 To run any OMG Network application it's required to use the following services:
 - Ethereum node: to sync with the rootchain. You can run your own node or use one of the infrastructure providers, such as [Infura](https://infura.io/).
@@ -401,13 +404,13 @@ Additionally, you may consider using [MultiBaas](https://docs.omg.network/3rd-pa
 - Managing deposits, transfers, and exits on the OMG Network
 - Signing transactions with a hardware security module (HSM)
 
-### 3.3 Cost analysis
+### 3.3 Cost Analysis
 
 #### What is the cost to run the solution per day/month?
 
 #### What does it cost to roll out the product? 
 
-### 3.3 Security considerations
+### 3.3 Security Considerations
 
 #### Trustlessness vs decentralization
 
@@ -446,7 +449,7 @@ Thus, the end-users don't have to be concerned about data availability or chain 
 
 We offer OMG Watcher on Mainnet as a public service that anyone can use. However, it is recommended that each entity that does not wish to trust OMG as a chain operator should run their own Watcher. In this case, the Watcher node can be managed by the community platform provider like Reddit itself, a Blockchain node service provider, or self-hosted via the core community members. A light client implementation may also be a possible option for end-users.
 
-## 4. Demo vs Production considerations
+## 4. Demo vs Production Considerations
 
 The demo as outlined in this document may be considered a minimum viable product. There are many other considerations to be made to effectively run this service in production with expectations for high volume transactions with millions of active users. It is often difficult to anticipate what these requirements may be, but below are the questions worth considering.
 
