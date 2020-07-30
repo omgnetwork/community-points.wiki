@@ -399,9 +399,9 @@ There are a few things to consider if you want to use the script in production:
 ##### Actors
 
 The current demo includes the following actors:
-Distributor - an address responsible for KARMA and RCP tokens distribution.
-User - an address that wants to claim community points (RCP tokens) in exchange for KARMA tokens.
-Community Points server (e.g. subreddit server) - a server that handles claim transactions.
+- Distributor - an address responsible for KARMA and RCP tokens distribution.
+- User - an address that wants to claim community points (RCP tokens) in exchange for KARMA tokens.
+- Community Points server (e.g. subreddit server) - a server that handles claim transactions.
 
 ##### Application Flow
 
