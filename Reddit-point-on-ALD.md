@@ -16,10 +16,10 @@ To enable this, we would need new vault to support "deposit" those states as an 
 
 We will be going to have the followings new outputs for user to own and transfer:
 - Karma
-- Subreddit Point
+- Community Point
 - Subscription
 
-For Karma and Subreddit Point it is quite simple and standard. It will be using the same data format as our normal ERC20 output that includes the following data:
+For Karma and Community Point it is quite simple and standard. It will be using the same data format as our normal ERC20 output that includes the following data:
 - output type
 - owner
 - token
@@ -31,7 +31,7 @@ However, the subscription would be more complex:
 - subscriber
 - expiration date
 
-All of them would be with special output type instead of reusing the output type used for ERC20 transfer. The reason is that we would like to restrict the usage of those output to specific tx type that has the customized rules. Note that in this design, we would need 2 output types for subreddit point while only 1 output type is need for Karma and 1 for subscription. The reason of having 2 output types for subreddit is to differentiate the output minted and owned by the oracle service and the output already transferred to the user. This allow restriction on the claim tx and release the restriction on transfer. For transfer, we can reuse the same output type as normal ERC20 transfer would do.
+All of them would be with special output type instead of reusing the output type used for ERC20 transfer. The reason is that we would like to restrict the usage of those output to specific tx type that has the customized rules. Note that in this design, we would need 2 output types for community point while only 1 output type is need for Karma and 1 for subscription. The reason of having 2 output types for community point is to differentiate the output minted and owned by the oracle service and the output already transferred to the user. This allow restriction on the claim tx and release the restriction on transfer. For transfer, we can reuse the same output type as normal ERC20 transfer would do.
 
 ## Actors
 1. Community Points platform: a platform where the Community Points systems is being hosted, such as Reddit.
@@ -48,37 +48,37 @@ We will have a new tx type for the claim tx.
 
 The claim tx need the following inputs:
 1. Karma points owned by the user
-1. Subreddit points owned by community points oracle service with the special output type
+1. Community points owned by community points oracle service with the special output type
 1. OMG network fee input
 
 Also with the following outputs:
 1. Karma points transferred to a burning address
-1. Subreddit points transferred to the user using normal ERC20 output type
+1. Community points transferred to the user using normal ERC20 output type
 
 In the `txData` part, it should reference to that L1 state being "deposit"-ed:
 1. Total available point per distribution round
 1. Total Karma per distribution round
 
-A valid claim tx should have the tx signed by the Karma point owner (User), subreddit point owner (community points oracle service) and the fee input owner. The claim tx type has the rule of it should follow the distributed rate. The input Karma and the exchanged subreddit point should be following the rate decided by the total available point and total Karma. Watcher would report byzantine events if there exist the tx that does not follow the distributed rate of karma <> subreddit point.
+A valid claim tx should have the tx signed by the Karma point owner (User), community point owner (community points oracle service) and the fee input owner. The claim tx type has the rule of it should follow the distributed rate. The input Karma and the exchanged community point should be following the rate decided by the total available point and total Karma. Watcher would report byzantine events if there exist the tx that does not follow the distributed rate of karma <> community point.
 
 ### Transfer
-This would same as normal ERC20. User can transfer the received subreddit points.
-Note that the user can create a transfer to update the inclusion timestamp of the subreddit output. This can make his/her subscription starting with a latest date. See the following `Subscribe` section for more detail.
+This would same as normal ERC20. User can transfer the received community points.
+Note that the user can create a transfer to update the inclusion timestamp of the community point output. This can make his/her subscription starting with a latest date. See the following `Subscribe` section for more detail.
 
 ### Subscribe
 
 We will also have a new tx type for the subscription tx.
 
 The subscription tx would have the following inputs:
-1. subreddit point owned by the user
+1. community point owned by the user
 
 It would have the following outputs:
-1. subreddit point transferred to a burning address
+1. community point transferred to a burning address
 1. subscription token transferred to the user, with an expiration date (to the granularity of day)
 
-The `txData` should include a root chain "time" that link to child chain blknum that is equal or less than the blknum of the subreddit point input. That would be act as the subscription start date. Since the granularity is to the level of day, the user can submit a transfer transaction to the user him/herself first to bump the subreddit point inclusion date and then refer to the latest root chain "time".
+The `txData` should include a root chain "time" that link to child chain blknum that is equal or less than the blknum of the community point input. That would be act as the subscription start date. Since the granularity is to the level of day, the user can submit a transfer transaction to the user him/herself first to bump the community point inclusion date and then refer to the latest root chain "time".
 
-A valid subscription tx should have the tx signed by the subreddit point owner, the subreddit oracle service (acting subscription manager). As for implementation, we could let the spending condition of the subreddit point input to check both signatures.
+A valid subscription tx should have the tx signed by the community point owner, the community point oracle service (acting subscription manager). As for implementation, we could let the spending condition of the community point input to check both signatures.
 
 ### Advance to next round
 
