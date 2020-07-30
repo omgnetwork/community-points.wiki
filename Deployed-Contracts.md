@@ -18,3 +18,13 @@
   karma: '0xFBB7A298323f34A80263bd93Bc1CD71df3BD8835'
 }
 ```
+
+## Mainnet contracts
+```
+{
+  distribution: '0x4A61be12168ccC2832773A50a976Ba5a82Cd243C',
+  subredditPoint: '0x79dAc4C6AafF683328b9d000ffD5030c8b1E9DF2',
+  subscription: '0xb5Af4088594aEe1D298E4491D79151c78F239F62',
+  karma: '0xbaa0f97Ac06D34738fd33033c4f081F4F7EB9161'
+}
+```
