@@ -387,7 +387,46 @@ The community owner would deploy and mint the subscription token contract every 
 
 #### 2.2.3 Claim Transaction Demo
 
-tbd
+The current implementation is based on the design outlined above. The demo represents a script that mints KARMA and RCP tokens (community points), deposits them to the OMG Network, and performs an atomic swap allowing a user to claim RCP.
+
+There are a few things to consider if you want to use the script in production:
+For simplicity purposes, the Karma and RCP tokens can be minted by anyone. In production KARMA tokens should be minted by the contract owner only, RCP tokens may be minted by the correspondent Community Points moderator (e.g. subreddit admin). This can be changed in configurations.
+The amount in UTXO(s) used for KARMA and RCP inputs should match the exact amount of tokens you want to swap. This is due to the limitation of 4 inputs and 4 outputs on the OMG Network. In production, you should merge or split UTXO(s) to get the exact amount needed in the claim atomic swap.
+The demo mints KARMA and RCP tokens on demand when the script is starting. In production, the owner of the corresponding tokens may mint tokens beforehand.
+The demo was tested on Ropsten and Rinkeby environments only due to time constraints and Ethereum network congestions on the Mainnet.
+The demo includes a deposit of a fee token to the OMG Network to cover the fee costs for the distributor. Note, the fee token on the Mainnet is OMG, on Ropsten and Rinkeby - ETH.
+
+##### Actors
+
+The current demo includes the following actors:
+Distributor - an address responsible for KARMA and RCP tokens distribution.
+User - an address that wants to claim community points (RCP tokens) in exchange for KARMA tokens.
+Community Points server (e.g. subreddit server) - a server that handles claim transactions.
+
+##### Application Flow
+
+The overall flow using the demo involves the following steps:
+1. Distributor mints a defined amount of KARMA and RCP tokens.
+2. Distributor deposits ETH on the OMG Network to cover the fee costs.
+3. Distributor approves KARMA and RCP tokens of defined amount to make a deposit.
+4. Distributor deposits KARMA and RCP tokens of defined amount on the OMG Network.
+5. Distributor transfers a defined amount of KARMA tokens to the user on the OMG Network.
+6. Distributor transfers a defined amount of RCP tokens to the Community Points server on the OMG Network.
+7. User submits a transaction to claim the RCP tokens.
+8. User receives a defined amount of RCP tokens.
+
+##### Atomic Swap Description
+
+The current demo uses an atomic swap to claim the community points based on the amount of KARMA tokens sent to its address during the distribution period. On a high-level, the swap represents an exchange of the same amount of RCP and KARMA tokens between a user and a Community Points server.
+
+The claim transaction requires 3 signatures to be successful. Each token has to be signed by the corresponding owner:
+User - signs an input for KARMA token.
+Distributor - signs an input for a fee token (ETH or OMG).
+Community Points server - signs an input for RCP token.
+
+Here’s [an example](https://blockexplorer.ropsten.v1.omg.network/transaction/0xb394002ceeb80df2e05f12e21aad720a683343646a986ddc9e03981f017fc6fb) of a claim transaction:
+
+![](https://i.imgur.com/b31mGJs.png)
 
 ## 3. Further Considerations
 
