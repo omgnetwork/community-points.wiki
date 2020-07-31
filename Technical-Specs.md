@@ -471,11 +471,45 @@ Although we could try to manually fabricate 65K Transactions and submit them int
 
 #### Real Application Transaction Throughput
 
-the approach we take to reason about performance is to take into consideration real services and infrastructure setup while making transactions. Therefore we execute load test end to end, with a full application stack including: Plasma contract, child chain service, watcher service as well as the Community Points Engine. 
+We wanted to demonstrate the capabilities of our systems for the suitability of managing the Reddit community points ecosystem. As part of this bakeoff application process we've simulated transactions that align with Reddit's use cases for transactions on our public blockchain. We elected to use our public Integration environment on Ropsten for this as the gas prices on the production Ethereum network are high. Our stack is built and managed using IaC, with our smart contracts, Terraform modules, Helm charts, and applications all versioned with SemVer. We have confidence in consistency of environments and the ability to serve this from our Mainnet environment. 
 
-While the environment is configured to be as close to production as possible, we opted for Testnet transactions due to current gas price. With that said, we do plan to run our user facing application live on the Ethereum Mainnet.
+**100,000 point claims (minting & distributing points)**
 
-You can find the results of the load test [here](TODO)
+TODO
+
+**25,000 Subscriptions**
+
+Due to time constraints we were unable to complete this part of the request for the Proof of Concept. We do have two proposals that we believe satisfies this requirement which are documented here: Link to @boolafish's page on proposals.
+
+**5000 One-off Points Burning**
+
+For the points burning capability demonstration we sent 5000 points to a `0x` address for which there is no owner. We used the metadata field again so that the transactions can be verified with `ST4R BURN` populated into hex as `0x000000000000000000000000000000000000000000000053543452204255524e` for these transactions.
+
+To verify use the Block Explorer at https://blockexplorer.ropsten.v1.omg.network/ or 
+
+```
+curl --location --request POST 'https://watcher-info.ropsten.v1.omg.network/transaction.all' \          
+--header 'Content-Type: application/json' \
+--header 'Accept: application/json' \
+--data-raw '{
+    "metadata": "0x000000000000000000000000000000000000000000000053543452204255524e"
+}'
+```
+
+**100,000 Transfers**
+
+We minted ROCK tokens which are points that can be used with the OMG Network subreddit. These tokens were then deposited into the Plasma smart contracts and could be used to distribute as points on our layer 2 chain. We performed 121461 transactions over the course of a four hours to demonstrate that the OMG Network is capable of handling this load. We used the metadata field of the transaction populate with `ST4R` to use as a filter for independent verification of the transaction volume. The hex value for this is `0000000000000000000000000000000000000000000000000000000053543452` and it's possible to view these transactions in our Block Explorer at https://blockexplorer.ropsten.v1.omg.network/
+
+Alternatively you can query the Watcher for these transactions via: https://blockexplorer.ropsten.v1.omg.network/
+
+```
+curl --location --request POST 'https://watcher-info.ropsten.v1.omg.network/transaction.all' \
+--header 'Content-Type: application/json' \
+--header 'Accept: application/json' \
+--data-raw '{
+    "metadata": "0x0000000000000000000000000000000000000000000000000000000053543452"
+}'
+```
 
 
 ### Cost
