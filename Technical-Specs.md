@@ -403,14 +403,16 @@ The current demo includes the following actors:
 ##### Application Flow
 
 The overall flow using the demo involves the following steps:
-1. Distributor mints a defined amount of KARMA and RCP tokens.
+1. Distributor mints a defined amount of KARMA and RCP tokens from the smart contracts
 2. Distributor deposits ETH on the OMG Network to cover the fee costs.
 3. Distributor approves KARMA and RCP tokens of defined amount to make a deposit.
 4. Distributor deposits KARMA and RCP tokens of defined amount on the OMG Network.
 5. Distributor transfers a defined amount of KARMA tokens to the user on the OMG Network.
 6. Distributor transfers a defined amount of RCP tokens to the Community Points server on the OMG Network.
-7. User submits a transaction to claim the RCP tokens.
-8. User receives a defined amount of RCP tokens.
+7. User submits a signed (atomic swap) transaction to claim the RCP tokens.
+8. Community Points server and Distributor sign the transaction.
+9. Transaction is submitted to the OMG Network.
+10. User receives a defined amount of RCP tokens.
 
 ##### Atomic Swap Description
 
@@ -434,6 +436,7 @@ There are a few things to consider if you want to use the script in production:
 - The demo mints KARMA and RCP tokens on demand when the script is starting. In production, the owner of the corresponding tokens may mint tokens beforehand.
 - The demo was tested on Ropsten and Rinkeby environments only due to time constraints and Ethereum network congestions on the Mainnet.
 - The demo includes a deposit of a fee token to the OMG Network to cover the fee costs for the distributor. Note, the fee token on the Mainnet is OMG, on Ropsten and Rinkeby - ETH.
+- The KARMA/RCP exchange rate is hard-coded at 1:1, whereas this will vary in real life.
 
 ## 3. Further Considerations
 
