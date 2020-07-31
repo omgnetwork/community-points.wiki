@@ -10,7 +10,6 @@ By analyzing the [original community point contracts](https://github.com/omgnetw
 - Total Karma per distribution round
 - Root chain timestamp for a child chain block number: we need relative time for subsciption
 
-To enable this, we would need new vault to support "deposit" those states as an output in the OMG network. By deposit it means to inject the sate from layer 1 to layer 2. The data correctness would be directly verified in L1 contract (Vault contract). Anyone should be able to act as the oracle to inject those global states from L1 to L2.
 
 ### Layer 2 token state
 
@@ -38,9 +37,13 @@ All of them would be with special output type instead of reusing the output type
 1. User: the normal reddit user
 1. Community Points oracle service: the service that can sign off the global state in L2. However, it has to follow the ALD restricted transaction rules. So it is just an oracle that is acting as a global state viewer, checker, and provider.
 
-## Actions
+## Design
 
 Most actions will be represented by atomic swap of fungible tokens with some addition rules using the new states from layer 1. The following doc would assumes the new transaction follows [Generic Transaction format of ALD](https://github.com/omgnetwork/plasma-contracts/blob/master/plasma_framework/docs/integration-docs/integration-doc.md#generic-transaction-format).
+
+FIXME: take distribution round into consideration. Need to link to the round. Karma point might need to consider the "round" too.
+
+Leave a note that we can make things smoother if we use liquidity rate instead? Like putting uniswap formula into Plasma?
 
 ### Claim
 
@@ -80,6 +83,19 @@ The `txData` should include a root chain "time" that link to child chain blknum 
 
 A valid subscription tx should have the tx signed by the community point owner, the community point oracle service (acting subscription manager). As for implementation, we could let the spending condition of the community point input to check both signatures.
 
+### Burn
+We will be using a specific burning contract to collect all the burned tokens. A life cycle of burning for a fund would be the token is first transferred to the burning address which is the burning contract's address. The burning contract can start standard exit from OMG network to exit the fund to the burning contract. Once exited, the fund would be locked inside that burning contract. The burning contract would expose the total finalized burned amount inside the contract.
+
+
 ### Advance to next round
 
 There is an issue calculating the burned tokens in Layer 2 system. To finalize the the "burn" state back to layer 1, it would need 2 weeks to finalize that. As a result, it might not be practical to reflect the burned token amount right in the next distribution. However, we could have the burned token being reflected in the N + 2 round. So we have a specific burning contract (used as the burning address above). This burning contract will "exit" the burned token to lock into the contract but provide the total burned amount for the distribution contract to read from later in N+2 round.
+
+### Injecting L1 global states to L2
+
+In the earlier of the doc, it mentioned that we have some global states that need to be injected into layer 2. To enable this, we would need new vault to support "deposit" those states as an output in the OMG network. By deposit it means to inject the sate from layer 1 to layer 2. The data correctness would be directly verified in L1 contract (Vault contract). Anyone should be able to act as the oracle to inject those global states from L1 to L2.
+
+The global state should be injected to L2 periodically.
+- Total available point per distribution round: this should be inject to L2 on each distribution round. (suppose to be 4 weeks)
+- Total Karma per distribution round: same as above, this suppose to be injected to L2 on each distribution round.
+- Root chain timestamp for a child chain block number: we might want to do this daily so we can have a reference point to the granularity of level of day.
