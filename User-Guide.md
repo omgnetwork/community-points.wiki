@@ -24,7 +24,7 @@ To install the client, use the following steps:
 
 Due to time constraints, the demo application wasn't published on the Chrome Web Store, so you need to download and install the extension manually. You can find and download the latest release from [the official repository](https://github.com/omgnetwork/community-points/releases). The file needed will have `Release_RELEASE_VERSION_NAME.zip` name where `RELEASE_VERSION_NAME` is the name of the latest stable release (e.g. `v1.0.0`).
 
-![](https://i.imgur.com/5bmQFz5.png)
+![](https://i.imgur.com/EAZf4W0.png)
 
 #### 2. Enable developer mode.
 
@@ -58,7 +58,7 @@ There are two ways to open the Wallet Client:
 - Open the page settings with the right-click menu and select the `Reddit Wallet`.
 - Click the Wallet Client icon in the pinned extensions in the right corner of your browser.
 
-![](https://i.imgur.com/BGYqxxi.png)
+![](https://i.imgur.com/6eAsn6f.png)
 
 #### 3. Connect with the MataMask.
 
@@ -66,7 +66,7 @@ When you open the wallet the first time, you'll be prompted to connect with the 
 
 After establishing the connection, you'll see the following application:
 
-![](https://i.imgur.com/DnOYdyK.png)
+![](https://i.imgur.com/DFl1wMy.png)
 
 #### 4. Publish your ETH address.
 
