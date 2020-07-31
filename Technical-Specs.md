@@ -471,7 +471,7 @@ Although we could try to manually fabricate 65K Transactions and submit them int
 
 #### Real Application Transaction Throughput
 
-We wanted to demonstrate the capabilities of our systems for the suitability of managing the Reddit community points ecosystem. As part of this bakeoff application process we've simulated transactions that align with Reddit's use cases for transactions on our public blockchain. We elected to use our public Integration environment on Ropsten for this as the gas prices on the production Ethereum network are high. Our stack is built and managed using IaC, with our smart contracts, Terraform modules, Helm charts, and applications all versioned with SemVer. We have confidence in consistency of environments and the ability to serve this from our Mainnet environment. 
+We wanted to demonstrate the capabilities of our systems for the suitability of managing the Reddit community points ecosystem. As part of this bakeoff application process we've simulated transactions that align with Reddit's use cases on our public blockchain. We elected to use our public Integration environment on Ropsten for this as the gas prices on the production Ethereum network are high. Our stack is built and managed using IaC, with our smart contracts, Terraform modules, Helm charts, and applications all versioned with SemVer. We have confidence in consistency of environments and the ability to serve this from our Mainnet environment. 
 
 **100,000 point claims (minting & distributing points)**
 
