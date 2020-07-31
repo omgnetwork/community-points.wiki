@@ -147,7 +147,7 @@ The proposed solution fulfills the following security criteria:
 
 ### 2.1 Demo Application Architecture
 
-![Demo application architecture](https://user-images.githubusercontent.com/20870134/88538064-e790e480-d038-11ea-9185-e2123e8898d5.png)
+![Demo application architecture](https://user-images.githubusercontent.com/20870134/89008591-22df2c00-d335-11ea-8528-af69e146e8a7.png)
 
 #### Community Points Client
 
