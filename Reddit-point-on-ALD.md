@@ -55,10 +55,6 @@ One of the requirement of subscription is to have a expiration date. As a result
 
 Most actions will be represented by atomic swap of fungible tokens with some addition rules using the new states from layer 1. The following doc would assumes the new transaction follows [Generic Transaction format of ALD](https://github.com/omgnetwork/plasma-contracts/blob/master/plasma_framework/docs/integration-docs/integration-doc.md#generic-transaction-format).
 
-FIXME: take distribution round into consideration. Need to link to the round. Karma point might need to consider the "round" too.
-
-Leave a note that we can make things smoother if we use liquidity rate instead? Like putting uniswap formula into Plasma?
-
 ### Claim
 
 We will have a new tx type for the claim tx.
