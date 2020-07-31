@@ -1,12 +1,12 @@
-*By the end of the guide you should know how to make Reddit Community Points (RCP) transaction using a browser extension.*
+*By the end of the guide you should know how to interact with Reddit Community Points (RCP) browser extension.*
 
 ### Goals
 
 You should use this guide if you need to accomplish one of the following goals:
-- Receive RCP tokens on the OMG Network.
-- View the balance of your RCP tokens on the OMG Network in your browser.
-- View the history of RCP transactions.
-- Buy a flare.
+- Receive RCP tokens on the OMG Network
+- View the balance of your RCP tokens on the OMG Network in your browser
+- View the history of RCP transactions
+- Purchase Flairs (digital items)
 
 ### Prerequisites
 
