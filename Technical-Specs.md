@@ -369,7 +369,7 @@ This simplifies the timing issue on Layer 1 and Layer 2. Also, this enables the 
 
 #### 2.2.2 User Flow
 
-![Reddit community point user flow](https://i.imgur.com/NTjmbnl.jpg)
+![Reddit community point user flow](https://user-images.githubusercontent.com/20870134/89009369-9b92b800-d336-11ea-992f-e52d3e5f5d93.jpg)
 
 ##### Initiate next distribution round
 
