@@ -458,18 +458,18 @@ Additionally, you may consider using [MultiBaas](https://docs.omg.network/3rd-pa
 
 #### Trustlessness vs decentralization
 
-Although the network is reliant on the child chain operator to submit the Merkle root of Plasma transactions into Ethereum, the users do not need to put trust in the operator for the security of their funds. This translates to trade-off for the performance and simplicity of transactions. You can learn more about the basics of Plasma fraud proofs [here](todo).
+Although the network is reliant on the child chain operator to aggregate transactions into blocks and submit the Merkle root to Ethereum, the users do not need to put trust in the operator for the security of their funds. At any point users can leave the network in case the operator is compromised. You can learn more about the basics of Plasma fraud proofs [here](todo).
 
 #### What are the potential threats and liabilities?
 
 The potential threats for Community Points include the following:
-1. Byzantine events that can happen on the OMG Network: [Unchallenged exit](https://docs.omg.network/network/byzantine-conditions#unchallenged_exit), [Invalid block](https://docs.omg.network/network/byzantine-conditions#invalid_block), [Block withholding](https://docs.omg.network/network/byzantine-conditions#block_withholding), [Invalid exit](https://docs.omg.network/network/challenge-exits#invalid_exit), [Non-canonical in-flight exit](https://docs.omg.network/network/challenge-exits#noncanonical_ife), [Invalid in-flight exit challenge](https://docs.omg.network/network/challenge-exits#invalid_ife_challenge), [Invalid Piggyback](https://docs.omg.network/network/challenge-exits#invalid_piggyback). These events are not specific to this particular use case but are worth mentioning due to the technical implementation of the network.
+1. Byzantine events that can happen on the OMG Network: [Unchallenged exit](https://docs.omg.network/network/byzantine-conditions#unchallenged_exit), [Invalid block](https://docs.omg.network/network/byzantine-conditions#invalid_block), [Block withholding](https://docs.omg.network/network/byzantine-conditions#block_withholding), [Invalid exit](https://docs.omg.network/network/challenge-exits#invalid_exit), [Non-canonical in-flight exit](https://docs.omg.network/network/challenge-exits#noncanonical_ife), [Invalid in-flight exit challenge](https://docs.omg.network/network/challenge-exits#invalid_ife_challenge), [Invalid Piggyback](https://docs.omg.network/network/challenge-exits#invalid_piggyback). The events can either be challenged by another user or in the worst case the users need to leave the chain as it has become unsafe. These events are not specific to this particular use case but are worth mentioning due to the technical implementation of the network.
 
 2. The moderator starts manipulating token's governance. Any moderator can behave maliciously and manage community points irresponsibly, e.g. issue more tokens than needed, send a large number of tokens to their friends, purchase a limited number of digital items, etc.
 
 3. The user loses the seed phrase or the private key to a Web3 wallet. The way to manage funds on the Ethereum or any other blockchain network is quite different from traditional banking services, thus security education should be one of the main priorities for Web3 wallets and similar applications.
 
-4. A spam attack on a fee relayer. A group of people can coordinate a spam attack of transactions until the funds dedicated to paying for users' fees are depleted, thus it won't be possible to have free transactions using the client.
+4. A spam attack on a fee relayer. A group of people can coordinate a spam attack of transactions until the funds that are dedicated to paying for users' fees are depleted, thus it won't be possible to have free transactions using the client. This attack vector can be mitigated though by leveraging the Reddit account system to whitelist users who should be able to send transactions and also control the volume that can be sent. 
 
 #### How will they be mitigated or responded to?
 
