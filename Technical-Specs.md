@@ -139,6 +139,8 @@ The proposed solution fulfills the following security criteria:
 
 - Active [Bug Bounty Program](https://docs.omg.network/security/bug-bounty) that includes all OMG network components in scope 
 
+- Administrative functions are inline with the security promise of our Plasma implementation (See more details [here](https://docs.omg.network/contracts/admin-accounts))
+
 - Compatibility with public cloud Hardware Security Module via third party APIs
 
 ## 2. Proposed Solution / Design 
