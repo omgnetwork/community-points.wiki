@@ -135,7 +135,9 @@ The proposed solution fulfills the following security criteria:
 
 - Invalid transactions within the system can be challenged
 
-- 2 public and independent audits of smart contracts are available for reference
+- [Two public and independent audits](https://docs.omg.network/security/audits) of smart contracts are available for reference
+
+- Active [Bug Bounty Program](https://docs.omg.network/security/bug-bounty) that includes all OMG network components in scope 
 
 - Compatibility with public cloud Hardware Security Module via third party APIs
 
