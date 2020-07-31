@@ -42,6 +42,8 @@ If everything is successful, you will see a new extension in your browser.
 
 ![](https://i.imgur.com/5WjEfHo.png)
 
+Note: You may want to pin the extension to your toolbar for easy access.
+
 ### RCP Transfers
 
 #### 1. Open a subreddit that supports Reddit Community Points. 
