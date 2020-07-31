@@ -452,11 +452,81 @@ Additionally, you may consider using [MultiBaas](https://docs.omg.network/3rd-pa
 - Managing deposits, transfers, and exits on the OMG Network
 - Signing transactions with a hardware security module (HSM)
 
-### 3.3 Cost Analysis
+### 3.3 Cost and Performance
 
-#### What is the cost to run the solution per day/month?
+Threre are various ways to determine cost and performance on OMG network in the context of community points. Many blockchain projects develop benchmarks on a widely different basis that negates the practicality of having direct comparisons. We try to take the most pragmatic approach to cost and throughput assumptions with the business needs in mind, while trying to be transparent whenever possible.
 
-#### What does it cost to roll out the product? 
+Listed below is a few dimensions of cost and performance metrics, our definition for it and an associated figure. So that an objective reasoning about network viability can be achieved.
+
+### Throughput Performance
+
+#### Maximum Theoretical Throughput
+
+Many projects will quote theoretical throughput. It is possible to judge a layer 2 performance based on it's maximum throughput achievable by it's design.
+
+If we were to compare to other projects in this dimension, the maximum block size for a Plasma block is at 65,536 (as limited by Merkle trie). Given a 12 seconds Ethereum block, the very maximum block throughput would be 5,461 TPS.
+
+Although we could try to manually fabricate 65K Transactions and submit them into a Plasma block and forego the rest of the tech stack, our point of view is that this approach has not taken into account how real world business transactions work, nor is it reflective of bottlenecks faced by real software and therefore should not be taken as a definitive figure for performance comparison. It is a non-productive benchmark for serious applications.
+
+
+#### Real Application Transaction Throughput
+
+the approach we take to reason about performance is to take into consideration real services and infrastructure setup while making transactions. Therefore we execute load test end to end, with a full application stack including: Plasma contract, child chain service, watcher service as well as the Community Points Engine. 
+
+While the environment is configured to be as close to production as possible, we opted for Testnet transactions due to current gas price. With that said, we do plan to run our user facing application live on the Ethereum Mainnet.
+
+You can find the results of the load test [here](TODO)
+
+
+### Cost
+
+We believe that there's no free lunch when it comes to cost. Although cost optimization may make for a better business sense, a near-zero cost networks will rarely achieve full trustlessness. We believe cost and security goes hand in hand. A project picking a trustless solution on the basis of lower cost should seriously consider the degree in which they may require Blockchain level of security guarantees. The risk and reward is highly dependent on the type of businesses and applications.
+
+As with performance, cost per transaction cannot be derived or compared in a trivial manner without taking in considerations multiple other factors eg. number of transactions per block, Ethereum gas price, gas usage.
+
+#### Gas usage per number of transactions.
+
+Due to the nature of Plasma block submission, gas usage is constant for any number of transactions in a Plasma block, due to the fact that Plasma block stores merkle root on Ethereum with data running off-chain.
+
+| Number of transactions per block | Gas used per block | Gas cost per transaction |
+| -------------------------------- | ------------------ | ------------------------ |
+| 100                              | 73,269             | 732.69                   |
+| 500                              | 73,269             | 146.538                  |
+| 1000                             | 73,269             | 73.269                   |
+| 5000                             | 73,269             | 14.6538                  |
+| 10000                            | 73,269             | 7.3269                   |
+| 30000                            | 73,269             | 2.4423                   |
+| 60000                            | 73,269             | 1.22115                  |
+
+#### Gas cost per transactions in a block
+
+Gas cost per transaction is dependent on multiple variables, including current gas market on Ethereum as well as the price of ETH. we have the table that shows gas cost per transactions based on the current gas price of 49 Gwei with current ETH price of $332.53.
+
+| Number of transactions per block | TPS (12 seconds block time) | Gas cost per tx in $ |
+| -------------------------------- | --------------------------- | ------------------ |
+| 100                              | 8.333333333                 | 0.01193842888      |
+| 500                              | 41.66666667                 | 0.002387685776     |
+| 1000                             | 83.33333333                 | 0.001193842888     |
+| 5000                             | 416.6666667                 | 0.0002387685776    |
+| 10000                            | 833.3333333                 | 0.0001193842888    |
+| 30000                            | 2500                        | 0.00003979476293   |
+| 60000                            | 5000                        | 0.00001989738147   |
+
+Note that this is the cost in relation to an Ethereum transaction that submits a Plasma block. The cost incurred by users are discussed below
+
+#### Transaction fee charged by OMG and the operator model
+
+Big considerations for running an application on an operator-led Layer 2 are
+
+1. how the operator bears the *cost of the transaction*. 
+2. *algorithm for block submission*. the number of transactions in a given block and frequency of submissions
+
+At the current moment, OMG network plan to charge transaction fees to end users in a form of OMG tokens at a price 3x cheaper than average Ethereum ERC20 transactions. This is due to the performance optimization that is in place for the child chain service to submit a block every time there is at least 1 transaction. Even under low volume, the cost is fixed for the operator as described in the previous section. 
+
+However, with higher transaction numbers per block- we can expect the transaction fees to be an order of magnitude cheaper than the current 3x settings. The transactions generated by a business on OMG will have a net positive affects to others. You may refer to the above figure to get an idea of how this may look like.
+
+The unit economics for being a layer 2 service provider should always be taken into account for longetivity reasons as the cost incurred on a real Mainnet deployment is none-trivial
+
 
 ### 3.3 Security Considerations
 
