@@ -4,7 +4,7 @@
   - [1.1 Overview](#11-overview)
   - [1.2 Glossary / Terminology](#12-glossary--terminology)
   - [1.3 Product Requirements](#13-product-requirements)
-  - [1.4 Functional Requirements](#14-functional-requirements)
+  - [1.4 Requirements](#14-requirements)
 - [2. Proposed Solution / Design](#2-proposed-solution--design)
   - [2.1 Demo Application Architecture](#21-demo-application-architecture)
   - [2.1.1 Application Flow & Diagrams](#211-application-flow--diagrams)
@@ -12,57 +12,64 @@
   - [2.1.3 Client](#213-client)
   - [2.2 Proposed Contracts Design](#22-proposed-contracts-design)
 - [3. Further Considerations](#3-further-considerations)
-  - [3.1 Claim Transaction Design Improvements](#31-claim-transaction-design-improvements)
+  - [3.1 An Alternative Claim Transaction Design](#31-an-alternative-claim-transaction-design)
   - [3.2 Third-party Services](#32-third-party-services)
-  - [3.3 Cost Analysis](#33-cost-analysis)
+  - [3.3 Cost and Performance](#33-cost-and-performance)
+  - [Throughput Performance](#throughput-performance)
+  - [Cost](#cost)
   - [3.3 Security Considerations](#33-security-considerations)
-- [4. Demo vs Production Considerations](#4-demo-vs-production-considerations)
-- [5. Resources](#5-resources)
+- [4. Resources](#4-resources)
 
 ## 1. Introduction
 
 ### 1.1 Overview
 
-The main goal of the product is to give enterprise projects and software companies a means to create scalable points and rewards systems on the Ethereum network, the second largest blockchain in the industry. Due to technical limitations, the current implementation of Ethereum cannot handle the required load of the modern applications, thus a corresponding scaling solution should be introduced.
+The main goal of the product is to give communities a means to create scalable points and rewards systems in a trustless manner. Due to technical limitations, the public blockchain infrastructure such as Ethereum cannot handle the required load of the modern points applications, thus a corresponding scaling solution should be introduced.
 
-OMG Community Points Engine (OCPE) is a working proof of concept application that utilizes OMG Network as a trustless, high throughput settlement rail for community points transactions. The full demonstration consists of a working application and this document which contains details on how special claim, burn, and subscription transactions can be implemented on the network. We demonstrate a full picture of how end users can have true ownership of community points and transact them in a manner that is fast, fee-less, trustless, and usable. All with the security guarantee offered by Ethereum blockchain.
+Community Points Engine (CPE) is a working proof of concept application that utilizes OMG Network as a trustless, high throughput settlement rail for community points transactions. The full demonstration consists of a working application and this document which contains details on how special claim, burn, and subscription transactions can be implemented on the network. We demonstrate a full picture of how end users can have true ownership of community points and transact them in a manner that is fast, fee-less, trustless, and usable. All with the security guarantee offered by Ethereum blockchain.
 
-The demo application consist of 3 different components:
-1. Community Points Wallet: a chrome plugin that simulates client application that demonstrates Web2.0 usability
+The demonstration consist of 3 different components:
+1. Community Points Client: a chrome plugin that simulates client application that demonstrates Web2.0 usability
 2. Community Points Server: a fee relayer server that absorbs transaction fees for users
-3. Community Points Admin Dashboard: a dashboard that gives administrator/moderator simple access to make transactions and treasury management
+3. Community Points Contracts: a set of smart contracts that govern ERC20 Tokens
+4. Community Points Claim demo: a script that demonstrates claim transaction
+5. Community Points Admin Dashboard: a MultiBaaS dashboard that gives administrator/moderator simple access to make transactions and treasury management.
 
-Not included in the demo is the design blueprint for a complete implementation, smart contracts, and special transaction types.
-
-Note: this is an abstract overview of the OMG Points Engine that can be utilized for multiple use cases, however for demonstration purposes, the application and designs here are made with Reddit integration in mind.
+The working application doesn't inlude the following components:
+1. Design blueprint for complete implementation 
+2. 25,000 subscriptions: due to time constraints, we were not able to demonstrate subscription transaction. However, we have proposed 2 designs for how this functionality could be implemented
 
 ### 1.2 Glossary / Terminology
 
-OCPE - OMG Community Points Engine.
+**CPE** - Community Points Engine.
 
-Community Points system - a general term for particular community points, rewards, or tipping system.
+**Community Points system** - a general term for particular community points, rewards, or tipping system.
 
-Community Points platform - a platform where Community Points system is being hosted, such as Reddit.
+**Community Points platform** - a platform where Community Points system is being hosted, such as Reddit.
 
-Community Points server - a server that allows performing fee-less transactions for users of a given Community Points platform.
+**Community Points server** - a server that allows performing fee-less transactions for users of a given Community Points platform.
 
-OMG Network - a Layer 2 scaling solution for the Ethereum network.
+**OMG Network** - a Layer 2 scaling solution for the Ethereum network.
 
-Rootchain - the Ethereum network.
+**Rootchain** - the Ethereum network.
 
-Childchain - the OMG Network.
+**Childchain** - the OMG Network.
 
-Plasma - the name of a scaling solution of the OMG Network.
+**Plasma** - the name of a scaling solution of the OMG Network.
 
-Smart contract - a self-executing contract that is running on a blockchain network, such as Ethereum.
+**Smart contract** - a self-executing contract that is running on a blockchain network, such as Ethereum.
 
-Mint/minting - an event of issuing/creating new tokens on the Ethereum network.
+**Mint/minting** - an event of issuing/creating new tokens on the Ethereum network.
 
-Karma - an ERC20 token that can be distributed by the Community Points platform to users on the OMG Network. These tokens allow users to claim points of a given community.
+**KARMA** - a reputation token that can be distributed by the Community Points platform to users on the OMG Network. These tokens allow users to claim points of a given community.
 
-Burn/burning - an event of eliminating existing tokens out of circulation on the Ethereum or OMG Network. This event implies that the tokens are sent to the non-recoverable address.
+**ROCK** - a community point token for r/OMGnetwork. 
 
-Fee Relay - a method to allow for a third party wallet application to absorb transaction fee for an end-user.
+**Burn/burning** - an event of eliminating existing tokens out of circulation on the Ethereum or OMG Network. This event implies that the tokens are sent to the non-recoverable address.
+
+**Fee Relay** - a method to allow for a third party wallet application to absorb transaction fee for an end-user.
+
+**TCO** - total cost of ownership
 
 ### 1.3 Product Requirements
 
@@ -74,74 +81,59 @@ Fee Relay - a method to allow for a third party wallet application to absorb tra
 
 #### User Stories
 
-1. As a user, I can send tokens to another user via OMG Network in my browser while staying on the website (e.g. Reddit).
-2. As a user, I can see the balance of my tokens in the browser while staying on the website.
-3. As a user, I can view the history of transactions while staying on the website.
-4. As a user, I can purchase various digital items while staying on the website.   
+1. As a user, I can send tokens to another user via OMG Network in my browser while engaging with my community. 
+2. As a user, I can see the balance of my tokens and my username in the browser while engaging with my community.
+3. As a user, I can view the history of transactions while engaging with my community.
+4. As a user, I can purchase various digital items while engaging with my community.
 5. As a moderator, I can mint, distribute, and burn tokens.
 6. As a management team, I can absorb transaction fees for users.
 7. As a management team, I'm sure that my production service can run on the OMG Network with an expected load.
-8. As a management team, I can understand how to take this design/PoC into production on the OMG Network.
 
-### 1.4 Functional Requirements
+### 1.4 Requirements
+
+The proposal fulfils all the below requirements. 
 
 #### Scaling
 
-The proposed solution must simulate the following transaction types made over 5 days period:
-
+Over a 5 day period, your scaling PoC should be able to handle:
 - 100,000 point claims (minting & distributing points)
-
-- 25,000 subscriptions
-
 - 75,000 one-off points burning
-
 - 100,000 transfers
 
 #### Decentralization
 
-The proposed solution minimizes dependency on a third-party service provider and demonstrates the ability to recover from a single point of failure.
+The solution takes numerous trade-offs in having a central point of control, but still maintain trustlessness ownership of user funds.
 
 #### Usability
 
-The proposed solution fulfills the following usability criteria:
-
-- Users can view their current balance and transaction history
-
-- Transactions can be settled in seconds or minutes
-
-- Transactions are free for end-users
+- Transactions complete in a reasonable amount of time (seconds or minutes, not hours or days)
+- Free to use for end users (no gas fees, or fixed/minimal fees that Reddit can pay on their behalf)
+- Bonus points:
+    - Users should be able to view their balances & transactions via a blockchain explorer-style interface
+    - Exiting is fast & simple
 
 #### Interoperability
 
-The proposed solution fulfills the following interoperability criteria:
-
-- Offers a set of extensible APIs for a third-party to build services on top in a permission-less fashion
-
-- APIs offer interoperability with 3rd party wallet providers such as MetaMask
-
-- APIs are fully documented
-
-- Offers a simple JavaScript client library
-
-- The full solution is built together with a third-party application provider
+- Scaling solution should be extensible and allow third parties to build on top of it
+- APIs should be well documented and stable
+- Documentation should be clear and complete
+- Third-party permissionless integrations should be possible & straightforward
+- Simple is better. Learning an uncommon or proprietary language should not be necessary. Advanced knowledge of mathematics, cryptography, or L2 scaling should not be required. Compatibility with common utilities & toolchains is expected.
+- Bonus Points: 
+    - Build an extra use case for Community Points.
 
 #### Security
 
 The proposed solution fulfills the following security criteria:
 
-- Users maintain self-custody of private keys and maintain full ownership of funds
+- Balances and transactions cannot be forged, manipulated, or blocked by Reddit or anyone else
+- Users should own their points and be able to get on-chain ERC20 tokens without permission from anyone else
+- Points should be recoverable to on-chain ERC20 tokens even if all third-parties involved go offline
+- A public, third-party review attesting to the soundness of the design should be available
+- Bonus points:
+    - Public, third-party implementation review available or in progress
+    - Compatibility with HSMs & hardware wallets
 
-- Users may recover their points in an event of a system failure
-
-- Invalid transactions within the system can be challenged
-
-- [Two public and independent audits](https://docs.omg.network/security/audits) of smart contracts are available for reference
-
-- Active [Bug Bounty Program](https://docs.omg.network/security/bug-bounty) that includes all OMG network components in scope 
-
-- Administrative functions are inline with the security promise of our Plasma implementation (See more details [here](https://docs.omg.network/contracts/admin-accounts))
-
-- Compatibility with public cloud Hardware Security Module via third party APIs
 
 ## 2. Proposed Solution / Design 
 
@@ -151,57 +143,69 @@ The proposed solution fulfills the following security criteria:
 
 #### Community Points Client
 
-We are utilizing Web as the platform of choice for this demonstration due to the simplicity of integration with current ecosystem tooling. The currently supported browsers are Brave and Chrome.
+We are utilizing the Web Browser as the user interface for this demonstration due to the simplicity of integration with current ecosystem tooling. The currently supported browsers are Brave and Chrome. Here are different components to the interface: 
 
-- r/OMGnetwork: the application is designed to work while the user is interacting in a specific community, in this case, it is `r/OMGnetwork`. This is also a way to introduce the product in a seamless manner and not risking breaking the experience of the community platform.
+- r/OMGnetwork: the application is designed to work while the user is interacting in a specific community, in this case, it is `r/OMGnetwork`. This is also a way to introduce the product in a seamless manner and not risking breaking the experience of the Community Points platform.
 
-- Web3 provider: any Web3 provider that injects Web3 object into the DOM, exposes the current user's Ethereum account balance and supports EIP712 transaction signing. Because we are reliant on a non-custodial solution, users will have full ownership of funds. For the demonstration, we are pushing the Web3 and wallet provider responsibility to Metamask.
+- Web3 provider: any Web3 provider that injects Web3 object into the DOM, exposes the current user's Ethereum account balance and supports EIP712 transaction signing. Because we are reliant on a non-custodial solution, users will have full ownership of funds. For the demonstration, we push the responsibility for Web3 and wallet provider to MetaMask.
 
-- Community Points extension: the user interface and core business logic for the user. It interacts with a few different services including the public Reddit API, Web3 provider, and fee relay service. It currently offers multiple functionalities:
+- Community Points extension: the user interface and core business logic for the user. It interacts with a few different services including the public Reddit API, Web3 provider, and fee relayer service. It currently offers multiple functionalities:
 
     1. Transact community points without fee tokens
-    2. Purchase items (e.g. Flairs) with community points token
+    2. Purchase items (e.g. Flair) with community points token
     3. Address identity via community usernames
     4. View balance, and transaction history
 
-A browser extension is the easiest way to deploy and develop as a PoC. The Points client could be running on any other platform including natively on desktop and mobile as long as wallet signing APIs are provided. 
+A browser extension is the easiest way to deploy and develop as a PoC. The Community Points client could be running on any other platform including natively on desktop and mobile as long as wallet signing APIs are provided. 
 
-Our extension demonstrates how community points functionality can be introduced in a manner that is abstracted away from typical Blockchain usability, thus allows end-user to retain the same experience as community points transactions on regular Web2.0
+Our extension demonstrates how Community Points functionality can be introduced in a manner that is abstracted away from typical Blockchain usability, thus allows end-user to retain the same experience as community points transactions on regular Web2.0
     
 #### Community Points Platform: Reddit
 
-The Community Points Engine runs on top of an existing community points platform. In our case, we leverage Reddit's public  APIs for the following functions:
+The Community Points Engine runs on top of an existing Community Points platform. In our case, we leverage Reddit's public API for the following functions:
 
 1. *User identity*: to reduce complexity around maintaining usernames and wallet address relation, we rely on the Community Platform's API as the sole identity provider. However, a more robust or trustless identity approach could be introduced.
 
-2. *Online items purchases*: we rely on authenticated API to fetch and redeem online items of each user. In this case, a user on our platform can burn points in exchange for premium flairs.
+2. *Online items purchases*: we rely on authenticated API to fetch and redeem online items of each user. This allows a user on our platform to burn points in exchange for premium flair.
 
 #### Community Points Server
 
 The server-side of the Community Points Engine is where most of the complexity is handled. The server consists of multiple horizontally scaled Node.js services connected to a relational database. The services can perform the following features:
 
-1. *Fee-relayed transactions*: the clients of the OCPE can make fee-less transactions. From the usability perspective, it means that the user can make transactions on the network without paying transaction costs. This is also a useful abstraction for user onboarding without requiring additional ERC20 tokens and ETH. Fee-relay transactions is a design pattern and can be implemented natively on the OMG Network's UTXO transaction model, you can read about this [here](TODO).
+1. *Fee-relayed transactions*: the clients of the CPE can make fee-less transactions. From the usability perspective, it means that the user can make transactions on the network without paying transaction costs. This is also a useful abstraction for user onboarding without requiring additional ERC20 tokens and ETH. Fee-relay transactions is a design pattern and can be implemented natively on the OMG Network's UTXO transaction model.
 
 2. *Serve multiple concurrent client transactions*: we utilize different services as a way of handling complex UTXO management. This means that the higher load on the network will not deteriorate the experience of other users. More client applications may transact with Points at the same time. This service meets the requirements for better transactional scalability and usability while preserving Plasma security.
 
-3. *Cloud-based HSM module*: Given that compromised private keys can have catastrophic consequences for operators. We ensure that different key management schemes and standards are possible. High throughput hot wallet transactors like fee relayers are best managed on a Cloud-based hardware security module to be compliant with enterprise best practices. This implementation utilizes the MultiBaaS module along with Azure Vault.
+3. *Cloud-based HSM module*: Given that compromised private keys can have catastrophic consequences for operators, we ensure that different key management approaches and standards are possible. High throughput hot wallet transactors like fee relayers are best managed on a Cloud-based hardware security module to be compliant with enterprise best practices. This implementation utilizes the MultiBaaS module along with Azure Vault.
 
 We support modern operational standards and run this application inside Docker container, orchestrated on Kubernetes with Google Cloud as the deployment target. However, infrastructure requirements can change based on the client's demand.
 
 #### Admin/Moderator Dashboard
 
-Treasury management is difficult to achieve on a public blockchain, especially for platform administrators and moderators who are non-crypto native. We show that we can provide a highly usable abstraction for back-office operations via an admin dashboard provided on the MultiBaaS. Our community moderators can sign in via role-based access (RBAC) to make deposits, transactions, and community points distribution right on the dashboard without prior Web3 experience. They can have a choice to choose between non-custodial wallets such as MetaMask and Cloud HSM.
+Treasury and funds management are difficult to achieve on a public blockchain, especially for platform administrators and moderators who are non-crypto native. We show that we can provide a highly usable abstraction for back-office operations via an admin dashboard provided on the MultiBaaS. 
+
+Our community moderators can sign in via role-based access (RBAC) to make deposits, transactions, and Community Points distribution right on the dashboard without prior Web3 experience. They can have a choice to choose between non-custodial wallets such as MetaMask and Cloud HSM.
 
 #### Blockchain Infrastructure
 
-This is the settlement layer of community points transactions as well as how the OCPE maintains its trustlessness guarantees. You can read more about the Plasma protocol [here](https://docs.omg.network/network/blockchain-design).
+This is the settlement layer of community points transactions as well as how the Community Points Engine maintains its trustlessness guarantees. You can read more about the Plasma protocol [here](https://docs.omg.network/network/blockchain-design).
 
 ### 2.1.1 Application Flow & Diagrams
+
+#### Swimlane Diagrams
+
+1. _Display username and balance_
+
+![Get Balance](https://user-images.githubusercontent.com/20870134/88538092-f4153d00-d038-11ea-914c-43cffe9c7791.png)
+
+2. _Make a fee-less transaction_
+
+![Fee-less transaction](https://user-images.githubusercontent.com/20870134/88538053-e364c700-d038-11ea-8d5c-f5863a5d7e3e.png)
 
 #### Application Flow
 
 The overall flow using such architecture involves the following steps:
-1. A user opens a browser client and installs the Community Points extension.
+1. A user opens a browser and installs the Community Points extension.
 2. A user goes to a subreddit that supports community points (e.g. `r/OMGnetwork`).
 3. An extension verifies that the user is located on a supported subreddit and prompts a signature request to connect via a Web3 wallet (e.g. MetaMask).
 4. A user confirms the signature and appears on the main screen of the extension.
@@ -216,16 +220,6 @@ The overall flow using such architecture involves the following steps:
 13. A fee relayer signs the transaction and submits it to the OMG Network via the Watcher service. If you want the fee relayer to sign a transaction via HSM, you need to make a request to a MultiBaas platform first.
 14. Childchain operator creates a block on the OMG Network and submits it to the Ethereum network.
 15. After the transaction is confirmed, the user receives a notification and can view the transaction in the Block Explorer.
-
-#### Swimlane Diagrams
-
-1. _Display username and balance_
-
-![Get Balance](https://user-images.githubusercontent.com/20870134/88538092-f4153d00-d038-11ea-914c-43cffe9c7791.png)
-
-2. _Make a fee-less transaction_
-
-![Fee-less transaction](https://user-images.githubusercontent.com/20870134/88538053-e364c700-d038-11ea-8d5c-f5863a5d7e3e.png)
 
 ### 2.1.2 Server
 
@@ -276,17 +270,17 @@ _Attributes:_
 
 #### Views
 
-_Main View_
+##### Main View
 
 The main view displays the name of the community points page (e.g. subreddit), the wallet address, and the current balance of the token that represents this particular Community Points system. A user should be able to copy the address by selecting it or clicking the copy button near the address.
 
 Additionally, the view contains `Transfer`, `History`, and `Merch` tabs that represent corresponding data or actions. By default, a selected tab is set to `Transfer`.
 
-_Transfer View_
+##### Transfer View
 
 Each user should be able to transfer funds to another user. One should put an amount and a recipient address that can represent a username (e.g. subreddit account name) or an Ethereum address, and confirm the transaction with a `Transfer` button. The username should be searchable.
 
-_History View_
+##### History View
 
 The History View contains a list of transaction history for a token that represents a defined points system, in which the user is currently located (e.g. r/OMGnetwork subreddit).
 
@@ -300,11 +294,11 @@ Each transaction item includes:
 
 Also, each item should be clickable and refer to a blockchain explorer of the network used during a transaction (Rinkeby, Ropsten, or Mainnet). If history becomes too long, a user should see only the first few items, and retrieve the rest by clicking on the `Load more` button.
 
-_Merch View_
+##### Merch View
 
-The Merch View contains a list of digital goods (e.g. flairs) a user can purchase. Each item should have its own icon and price. Each purchase is associated with certain metadata that defines a possessed item and implies the burning of tokens (sending tokens to non-recoverable address).
+The Merch View contains a list of digital goods (e.g. flair) a user can purchase. Each item should have its own icon and price. Each purchase is associated with certain metadata that defines a possessed item and implies the burning of tokens (sending tokens to non-recoverable address).
 
-_Notification Views_
+##### Notification Views
 
 An extension should notify users in the following scenarios:
 - When an extension is loading
@@ -315,25 +309,25 @@ An extension should notify users in the following scenarios:
 
 #### Mockups
 
-_Main & Transfer Views_
+##### Main & Transfer Views
 
 ![](https://i.imgur.com/D0zR58g.png)
 
-_History Views_
+##### History Views
 
 ![](https://i.imgur.com/xhSc0Am.png)
 
-_Merch Views_
+##### Merch Views
 
 ![](https://i.imgur.com/BbQX4IX.png)
 
-_Notification Views_
+##### Notification Views
 
 ![](https://i.imgur.com/AqBg6QD.png)
 
 ### 2.2 Proposed Contracts Design
 
-We try to balance implementation complexity with the necessary trustlessness requirement as outlined in the specs. However, tokenomics is a complex topic that requires a substantial amount of iterative design process. For the purpose of this application, we will treat claiming and subscription processes as a black box, while offering 2 design choices that Community Points can take into production with sample code for demonstration purposes. Each solution design makes tradeoffs in cost, complexity, and feature requirements.
+We try to balance implementation complexity with the necessary trustlessness requirement as outlined in the specs. However, tokenomics is a complex topic that requires a substantial amount of iterative design process. For the purpose of this application, we will treat the subscription process as a black box, while offering 2 design choices that Community Points can take into production with sample code for demonstration purposes. Each solution design makes tradeoffs in cost, complexity, and feature requirements.
 
 The proposed solutions to facilitate claims and subscriptions include:
 1. Simple Claim and Subscription with full compatibility with current OMG Network V1.
@@ -383,7 +377,7 @@ Community Points platform (e.g. Reddit) should from time to time (or on-demand) 
 
 With the Karma given by Community Points platform, the user can ask for an atomic swap transaction as the claim of the community points. The server generating the transaction would provide the transaction with the community points according to the percentage of the amount Karma and the total Karma of the distribution round.
 
-After the transaction is generated, both the user and Community Points server would sign the transaction then submit it to the OMG Network.
+After the transaction is generated, both the user and the Community Points server would sign the transaction then submit it to the OMG Network.
 
 ##### User subscribes to a periodical (e.g. monthly) subscription
 
@@ -429,20 +423,20 @@ Here’s [an example](https://blockexplorer.ropsten.v1.omg.network/transaction/0
 
 ##### Production considerations:
 
-There are a few things to consider if you want to use the script in production:
+There are a few things to consider if you want to convert this proof of concept into a production service. 
 - For simplicity purposes, the Karma and RCP tokens can be minted by anyone. In production, KARMA tokens should be minted by the contract owner only, Community Points tokens (e.g. RCP tokens) may be minted by the correspondent Community Points moderator (e.g. subreddit admin). This can be changed in configurations.
-- The keys for user and Community Points engine (e.g. Subreddit server) are generated within the application, which is sufficient only for demo purposes.
+- The keys for Community Points engine and users (e.g. Subreddit server) are generated within the application, which is sufficient only for demo purposes.
 - The amount in UTXO(s) used for KARMA and RCP inputs should match the exact amount of tokens you want to swap. This is due to the limitation of 4 inputs and 4 outputs on the OMG Network. In production, you should merge or split UTXO(s) to get the exact amount needed in the claim atomic swap.
 - The demo mints KARMA and RCP tokens on demand when the script is starting. In production, the owner of the corresponding tokens may mint tokens beforehand.
-- The demo was tested on Ropsten and Rinkeby environments only due to time constraints and Ethereum network congestions on the Mainnet.
+- The demo was tested on Ropsten and Rinkeby environments due to the Ethereum network gas price on Mainnet.
 - The demo includes a deposit of a fee token to the OMG Network to cover the fee costs for the distributor. Note, the fee token on the Mainnet is OMG, on Ropsten and Rinkeby - ETH.
 - The KARMA/RCP exchange rate is hard-coded at 1:1, whereas this will vary in real life.
 
 ## 3. Further Considerations
 
-### 3.1 Claim Transaction Design Improvements
+### 3.1 An Alternative Claim Transaction Design
 
-The proposed implementation of claim transactions could be significantly improved with the introduction of special transaction types. You can read a high-level overview of the potential implementation in [this document](https://github.com/omgnetwork/community-points/wiki/Reddit-point-on-ALD). Note, this is only a theoretical concept and hasn't been tested on any environment yet.
+The proposed implementation of claim transactions is one of the approaches to handle claim transactions. An alternative solution could be using special transaction types on the OMG Network. You can read a high-level overview of the potential implementation in [this document](https://github.com/omgnetwork/community-points/wiki/Reddit-point-on-ALD). Note, this is only a theoretical concept and hasn't been tested on any environment yet.
 
 ### 3.2 Third-party Services
 
@@ -459,34 +453,53 @@ Additionally, you may consider using [MultiBaas](https://docs.omg.network/3rd-pa
 
 Threre are various ways to determine cost and performance on OMG network in the context of community points. Many blockchain projects develop benchmarks on a widely different basis that negates the practicality of having direct comparisons. We try to take the most pragmatic approach to cost and throughput assumptions with the business needs in mind, while trying to be transparent whenever possible.
 
-Listed below is a few dimensions of cost and performance metrics, our definition for it and an associated figure. So that an objective reasoning about network viability can be achieved.
+Listed below are a few dimensions of cost and performance metrics, their definitions, and associated figures to achieve an objective reasoning about network viability.
 
 ### Throughput Performance
 
 #### Maximum Theoretical Throughput
 
-Many projects will quote theoretical throughput. It is possible to judge a layer 2 performance based on it's maximum throughput achievable by it's design.
+Many projects will quote theoretical throughput. It is possible to judge a layer 2 performance based on its maximum throughput achievable by its design.
 
-If we were to compare to other projects in this dimension, the maximum block size for a Plasma block is at 65,536 (as limited by Merkle trie). Given a 12 seconds Ethereum block, the very maximum block throughput would be 5,461 TPS.
+If we were to compare to other projects in this dimension, the maximum block size for a Plasma block is at 65,536 (as limited by Merkle tree). Given a 12 seconds Ethereum block, the maximum block throughput would be 5,461 TPS.
 
 Although we could try to manually fabricate 65K Transactions and submit them into a Plasma block and forego the rest of the tech stack, our point of view is that this approach has not taken into account how real world business transactions work, nor is it reflective of bottlenecks faced by real software and therefore should not be taken as a definitive figure for performance comparison. It is a non-productive benchmark for serious applications.
 
 
 #### Real Application Transaction Throughput
 
-We wanted to demonstrate the capabilities of our systems for the suitability of managing the Reddit community points ecosystem. As part of this bakeoff application process we've simulated transactions that align with Reddit's use cases on our public blockchain. We elected to use our public Integration environment on Ropsten for this as the gas prices on the production Ethereum network are high. Our stack is built and managed using IaC, with our smart contracts, Terraform modules, Helm charts, and applications all versioned with SemVer. We have confidence in consistency of environments and the ability to serve this from our Mainnet environment. 
+We wanted to demonstrate the capabilities of our system for the suitability of managing the Reddit Community Points ecosystem. As part of this bakeoff application process we've simulated transactions that align with Reddit's use cases on our public blockchain. We elected to use our public Integration environment on Ropsten for this as the gas prices on the production Ethereum network are high. 
 
-**100,000 point claims (minting & distributing points)**
+Our stack is built and managed using IaC (Infrastructure as Code), with our smart contracts, Terraform modules, Helm charts, and applications all versioned with SemVer. We have confidence in consistency of environments and the ability to serve this from our Mainnet environment.
 
-TODO
+We use the acronym `ST4R` to mean "Stress Test For Reddit". 
+
+**100,000 Point Claims (Minting & Distributing points)**
+
+We performed an exchange of KARMA and Community Points in one transaction, as described in the smart contract section. However, the transactions here are missing a fee relayer and the execution is done in atomic swap with only 2 wallets.
+
+We use transaction metadata `ST4R CLAIM` encoded into hex as `0x000000000000000000000000000000000000000000005354345220434c41494d` for these transactions. We performed 119130 transactions over two hours.
+
+To verify use the Block Explorer at https://blockexplorer.ropsten.v1.omg.network/ or
+
+```
+curl --location --request POST 'https://watcher-info.ropsten.v1.omg.network/transaction.all' \          
+--header 'Content-Type: application/json' \
+--header 'Accept: application/json' \
+--data-raw '{
+    "metadata": "0x000000000000000000000000000000000000000000005354345220434c41494d"
+}'
+```
+
+The response is limited to 200 transactions and is paginated.
 
 **25,000 Subscriptions**
 
-Due to time constraints we were unable to complete this part of the request for the Proof of Concept. We do have two proposals that we believe satisfies this requirement which are documented here: Link to @boolafish's page on proposals.
+Due to time constraints we were unable to complete this part of the request for the Proof of Concept. We do have two proposals that we believe satisfy this requirement which are documented [here](https://github.com/omgnetwork/community-points/wiki/Reddit-point-on-ALD).
 
 **5000 One-off Points Burning**
 
-For the points burning capability demonstration we sent 5000 points to a `0x` address for which there is no owner. We used the metadata field again so that the transactions can be verified with `ST4R BURN` populated into hex as `0x000000000000000000000000000000000000000000000053543452204255524e` for these transactions.
+For the points burning capability demonstration we sent 81341 transactions to a `0x` address for which there is no owner. This simulates the burning of real points. We used the metadata field again so that the transactions can be verified with `ST4R BURN` encoded into hex as `0x000000000000000000000000000000000000000000000053543452204255524e` for these transactions. We performed  transactions over an hour.
 
 To verify use the Block Explorer at https://blockexplorer.ropsten.v1.omg.network/ or 
 
@@ -499,9 +512,13 @@ curl --location --request POST 'https://watcher-info.ropsten.v1.omg.network/tran
 }'
 ```
 
+The response is limited to 200 transactions and is paginated.
+
 **100,000 Transfers**
 
-We minted ROCK tokens which are points that can be used with the OMG Network subreddit. These tokens were then deposited into the Plasma smart contracts and could be used to distribute as points on our layer 2 chain. We performed 121461 transactions over the course of a four hours to demonstrate that the OMG Network is capable of handling this load. We used the metadata field of the transaction populated with `ST4R` to use as a filter for independent verification of the transaction volume. The hex value for this is `0000000000000000000000000000000000000000000000000000000053543452` and it's possible to view these transactions in our Block Explorer at https://blockexplorer.ropsten.v1.omg.network/
+We minted ROCK tokens which are points that can be used with the `r/OMGnetwork` subreddit. These tokens were then deposited into the Plasma smart contracts and could be used to distribute as points on our layer 2 chain. 
+
+We performed 121461 transactions over the course of a four hours to demonstrate that the OMG Network is capable of handling this load. We used the metadata field of the transaction populated with `ST4R` to use as a filter for independent verification of the transaction volume. The hex value for this is `0000000000000000000000000000000000000000000000000000000053543452` and it's possible to view these transactions in our Block Explorer at https://blockexplorer.ropsten.v1.omg.network/
 
 Alternatively you can query the Watcher for these transactions via: https://blockexplorer.ropsten.v1.omg.network/
 
@@ -514,16 +531,17 @@ curl --location --request POST 'https://watcher-info.ropsten.v1.omg.network/tran
 }'
 ```
 
+The response is limited to 200 transactions and is paginated.
 
 ### Cost
 
-We believe that there's no free lunch when it comes to cost. Although cost optimization may make for a better business sense, a near-zero cost networks will rarely achieve full trustlessness. We believe cost and security goes hand in hand. A project picking a trustless solution on the basis of lower cost should seriously consider the degree in which they may require Blockchain level of security guarantees. The risk and reward is highly dependent on the type of businesses and applications.
+There is always a cost associated with operating a system. Although cost optimization may make for a better business sense, a near-zero cost networks will rarely achieve full trustlessness. We believe cost and security goes hand in hand. A project picking a trustless solution on the basis of lower cost should seriously consider the degree in which they may require Blockchain level of security guarantees. The risk and reward is highly dependent on the type of businesses and applications.
 
 As with performance, cost per transaction cannot be derived or compared in a trivial manner without taking in considerations multiple other factors eg. number of transactions per block, Ethereum gas price, gas usage.
 
 #### Gas usage per number of transactions.
 
-Due to the nature of Plasma block submission, gas usage is constant for any number of transactions in a Plasma block, due to the fact that Plasma block stores merkle root on Ethereum with data running off-chain.
+Due to the nature of Plasma block submission, the gas amount usage is constant for any number of transactions in a Plasma block, due to the fact that Plasma block stores the Merkle root on Ethereum with data running off-chain. The Merkle root hash is a 32 byte string no matter how many transactions are included.
 
 | Number of transactions per block | Gas used per block | Gas cost per transaction |
 | -------------------------------- | ------------------ | ------------------------ |
@@ -537,7 +555,9 @@ Due to the nature of Plasma block submission, gas usage is constant for any numb
 
 #### Gas cost per transactions in a block
 
-Gas cost per transaction is dependent on multiple variables, including current gas market on Ethereum as well as the price of ETH. we have the table that shows gas cost per transactions based on the current gas price of 49 Gwei with current ETH price of $332.53.
+Gas cost per transaction is dependent on multiple variables, including current gas market on Ethereum as well as the price of ETH. We have the table that shows the gas cost per Plasma transaction based on the current gas price of 49 Gwei with current ETH price of $332.53.
+
+The formula is `ETH Price * Gas price * Gas used / Number of transactions in a block`
 
 | Number of transactions per block | TPS (12 seconds block time) | Gas cost per tx in $ |
 | -------------------------------- | --------------------------- | ------------------ |
@@ -549,27 +569,28 @@ Gas cost per transaction is dependent on multiple variables, including current g
 | 30000                            | 2500                        | 0.00003979476293   |
 | 60000                            | 5000                        | 0.00001989738147   |
 
-Note that this is the cost in relation to an Ethereum transaction that submits a Plasma block. The cost incurred by users are discussed below
+Note that this is the cost in relation to an Ethereum transaction that submits a Plasma block. The cost incurred by Reddit for handling user transactions on the platform are discussed below.
 
 #### Transaction fee charged by OMG and the operator model
 
-Big considerations for running an application on an operator-led Layer 2 are
+Three considerations for running an application on an operator-led Layer 2 are:
 
-1. how the operator bears the *cost of the transaction*. 
-2. *algorithm for block submission*. the number of transactions in a given block and frequency of submissions
+1. How the operator bears the cost of the transaction. 
+2. The algorithm for block submission. 
+3. The number of transactions in a given block and frequency of submissions.
 
-At the current moment, OMG network plan to charge transaction fees to end users in a form of OMG tokens at a price 3x cheaper than average Ethereum ERC20 transactions. This is due to the performance optimization that is in place for the child chain service to submit a block every time there is at least 1 transaction. Even under low volume, the cost is fixed for the operator as described in the previous section. 
+Currently OMG Network charges transaction fees to end users in a form of OMG tokens. The fee charged is 3x cheaper compared to the average Ethereum ERC20 transaction gas price. This is due to the performance optimization that is in place for the child chain service to submit a block every time there is at least 1 transaction. Even under low volume, the cost is fixed for the operator as described in the previous section. 
 
-However, with higher transaction numbers per block- we can expect the transaction fees to be an order of magnitude cheaper than the current 3x settings. The transactions generated by a business on OMG will have a net positive affects to others. You may refer to the above figure to get an idea of how this may look like.
+However, with higher transaction numbers per Plasma block, we can expect the transaction fees to be an order of magnitude cheaper than the current 3x cost saving. This is because the higher a Plasma block is filled the greater the overall savings are compared to transacting directly on Ethereum. The transactions generated by a business on OMG will have a net positive affects to the wider ecosystem. You may refer to the above figure to get an idea of how this may look like.
 
-The unit economics for being a layer 2 service provider should always be taken into account for longetivity reasons as the cost incurred on a real Mainnet deployment is none-trivial
+The unit economics for being a layer 2 service provider should always be taken into account for determining the TCO of the solution. 
 
 
 ### 3.3 Security Considerations
 
 #### Trustlessness vs decentralization
 
-Although the network is reliant on the child chain operator to aggregate transactions into blocks and submit the Merkle root to Ethereum, the users do not need to put trust in the operator for the security of their funds. At any point users can leave the network in case the operator is compromised. You can learn more about the basics of Plasma fraud proofs [here](todo).
+Although the network is reliant on the child chain operator to aggregate transactions into blocks and submit the Merkle root to Ethereum, the users do not need to put trust in the operator for the security of their funds. At any point users can leave the network in the case that the operator is compromised. You can learn more about the basics of Plasma fraud proofs and the benefits for users of the system [here](https://docs.omg.network/contracts/morevp).
 
 #### What are the potential threats and liabilities?
 
@@ -586,36 +607,21 @@ The potential threats for Community Points include the following:
 
 1. The occurrence of any unchallenged byzantine event should notify users to exit their funds from the OMG Network. Backend services could be introduced in a manner that automatically gets the clients to sign an exit transaction, requiring no manual operation from users themselves. All of the transactions that happen on the OMG Network are verifiable on the Ethereum network allowing any user to withdraw their funds back safely at any point in time.
 
-2. Mitigation for moderator abuse is to enforce a multisig transaction on the Community Points platform. This way, a transaction must be signed by M of N signatures of all moderators. This means the problem of security for a particular community is offloaded to community governance. Other mitigations can be introduced by protocol enforcement via special transaction types.
+2. Mitigation for moderator abuse is to enforce a multisig transaction on the Community Points platform. This way, a transaction must be signed by `M of N` signatures of all moderators. This means the problem of security for a particular community is offloaded to community governance. Other mitigations can be introduced by protocol enforcement via special transaction types.
 
 3. The OMG Network doesn't have control over users' funds and can't verify the safety measures used by each user. Our team is doing our best to cover the best security practices in various guides and during the onboarding process of all of our services. The current demo application doesn't store any funds, thus reduces the risk of losing your tokens.
 
-4. To prevent funds depletion, the following measures are introduced:
+4. To prevent funds depletion the following measures are introduced:
 - The wallet used to cover the fees will be refilled regularly based on a certain threshold.
 - If the fee relayer account doesn't have enough UTXO(s), it will split up the fee change output of the relay transaction.
 
 #### Do the end-users have to be concerned with data availability or monitor the chain for byzantine events?
 
-It's recommended to run a [Watcher service](https://docs.omg.network/watcher/run-watcher-vps) for all of our clients. However, because it requires certain DevOps skills and resources, it's not a feasible task for each end-user of this particular application.
+It is recommended that each entity that does not wish to trust OMG as a chain operator should run their own [Watcher service](https://docs.omg.network/watcher/run-watcher-vps).
 
-Thus, the end-users don't have to be concerned about data availability or chain monitoring in the following scenarios:
-1. The infrastructure team of defined points system runs at least one instance of a Watcher to provide data availability for their end-users.
-2. The infrastructure team is capable to run their own childhchain in case the OMG Network chain becomes byzantine.
+OMG Network offers a Watcher instance on Mainnet as a public service that anyone can use. The Watcher can also be managed by the community platform provider like Reddit itself, a Blockchain node service provider, or self-hosted via the core community members. 
 
-We offer OMG Watcher on Mainnet as a public service that anyone can use. However, it is recommended that each entity that does not wish to trust OMG as a chain operator should run their own Watcher. In this case, the Watcher node can be managed by the community platform provider like Reddit itself, a Blockchain node service provider, or self-hosted via the core community members. A light client implementation may also be a possible option for end-users.
-
-## 4. Demo vs Production Considerations
-
-The demo as outlined in this document may be considered a minimum viable product. There are many other considerations to be made to effectively run this service in production with expectations for high volume transactions with millions of active users. It is often difficult to anticipate what these requirements may be, but below are the questions worth considering.
-
-- What is the expected up time for the service? Is there a minimum SLA?
-- What is the number of concurrent transactions expected on the Points engine?
-- How will the user private key be managed?
-- Which other entities can be expected to run a watcher?
-- What is the maximum amount of time that most clients are expected to be offline?
-- How will user identity be provided and made discoverable to other users?
-
-## 5. Resources
+## 4. Resources
 
 - [Contracts Audits](https://docs.omg.network/security/audits)
 - Load Test Results
