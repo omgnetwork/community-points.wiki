@@ -34,7 +34,7 @@ To install applications that haven't been published to the Chrome Web Store yet,
 
 #### 3. Add application files.
 
-Each Chrome extension consists of a specific set of files (e.g. scripts, images, HTML files) that make the application running. Thus, to add the application manually, you need to add these files to your local extensions. You can drag and drop the files directly to your browser or click the `Load unpacked` button and select an archive that contains downloaded files:
+Each Chrome extension consists of a specific set of files (e.g. scripts, images, HTML files) that make the application running. Thus, to add the application manually, you need to add these files to your local extensions. You can drag and drop the files directly to your browser or click the `Load unpacked` button and select the folder with the downloaded unarchived files:
 
 ![](https://i.imgur.com/mtDzAht.png)
 
@@ -46,7 +46,7 @@ If everything is successful, you will see a new extension in your browser.
 
 #### 1. Open a subreddit that supports Reddit Community Points. 
 
-You can interact with RCP only on supported subreddits. For this particular demo, these include: `r/OMGnetwork`. If a selected subreddit doesn't support RCP, you will see the following message:
+You can interact with RCP only on supported subreddits. For this particular demo, these include: [`r/OMGnetwork`](https://www.reddit.com/r/OMGnetwork/). If a selected subreddit doesn't support RCP, you will see the following message:
 
 ![](https://i.imgur.com/UIdT8jY.png)
 
