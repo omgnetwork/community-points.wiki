@@ -28,9 +28,13 @@ Due to time constraints, the demo application wasn't published on the Chrome Web
 
 #### 2. Enable developer mode.
 
-To install applications that haven't been published to the Chrome Web Store yet, you need to enable developer mode in your browser.
+To install applications that haven't been published to the Chrome Web Store yet, you need to enable developer mode. First, go to the extensions settings:
 
-![](https://i.imgur.com/SdP709a.png)
+![](https://i.imgur.com/AGdQWrS.png)
+
+Then, toggle the `Developer mode` button as follows:
+
+![](https://i.imgur.com/ZzXMNr4.png)
 
 #### 3. Add application files.
 
@@ -40,7 +44,7 @@ Each Chrome extension consists of a specific set of files (e.g. scripts, images,
 
 If everything is successful, you will see a new extension in your browser.
 
-![](https://i.imgur.com/5WjEfHo.png)
+![](https://i.imgur.com/zH5EQde.png)
 
 Note: You may want to pin the extension to your toolbar for easy access.
 
