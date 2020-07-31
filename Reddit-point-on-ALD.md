@@ -51,7 +51,7 @@ One of the requirement of subscription is to have a expiration date. As a result
 1. User: the normal reddit user
 1. Community Points oracle service: the service that can sign off the global state in L2. However, it has to follow the ALD restricted transaction rules. So it is just an oracle that is acting as a global state viewer, checker, and provider.
 
-## High Level Design
+## High Level Design of the Actions
 
 Most actions will be represented by atomic swap of fungible tokens with some addition rules using the new states from layer 1. The following doc would assumes the new transaction follows [Generic Transaction format of ALD](https://github.com/omgnetwork/plasma-contracts/blob/master/plasma_framework/docs/integration-docs/integration-doc.md#generic-transaction-format).
 
