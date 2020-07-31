@@ -12,7 +12,6 @@ You should use this guide if you need to accomplish one of the following goals:
 
 1. [Chrome](https://www.google.com/chrome/) or [Brave](https://brave.com/download/) browser.
 2. [MetaMask](https://docs.omg.network/3rd-party/metamask) extension.
-3. Basic understanding of [Ethereum](https://ethereum.org/en/) blockchain.
 
 ### Reddit Wallet Setup
 
