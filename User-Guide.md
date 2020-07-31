@@ -6,7 +6,7 @@ You should use this guide if you need to accomplish one of the following goals:
 - Receive ROCK tokens on the OMG Network
 - View the balance of your ROCK tokens on the OMG Network in your browser
 - View the history of ROCK transactions
-- Purchase Flairs with ROCK
+- Purchase Flair with ROCK
 
 ### Prerequisites
 
@@ -101,9 +101,9 @@ The transaction will prompt a confirmation in MetaMask and will be placed in the
 
 After the transaction is confirmed, you will see the status change from `Pending` (yellow) to `Confirmed` (green).
 
-### Flare Purchase
+### Flair Purchase
 
-One of the ways to interact with the current demo is to buy flairs. According to [Reddit mods](https://mods.reddithelp.com/hc/en-us/articles/360010541651-User-Flair#:~:text=Reddit%20Help,of%20knowledge%20someone%20may%20have.), user flair is a special tagging system that creates a visual flag next to the community member's username. It can be used to distinguish trusted community members or highlight specialized areas of knowledge someone may have.
+One of the ways to interact with the current demo is to buy flair. According to [Reddit mods](https://mods.reddithelp.com/hc/en-us/articles/360010541651-User-Flair#:~:text=Reddit%20Help,of%20knowledge%20someone%20may%20have.), user flair is a special tagging system that creates a visual flag next to the community member's username. It can be used to distinguish trusted community members or highlight specialized areas of knowledge someone may have.
 
 To purchase a flair, open the `Merch` tab, select the desired flair, and click `BUY FLAIR`. This will prompt a popup in your MetaMask extension that you need to confirm. If the purchase is successful, you'll become the owner of a particular flair.
 
