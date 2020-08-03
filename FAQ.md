@@ -4,9 +4,11 @@
 
 All transactions that happen on the OMG Network use the UXTO-based model for keeping track of balances on the network. Whenever a user initiates a transfer, the wallet gathers unspent outputs (UTXO) and uses them as the inputs to construct a transaction. You may think of UTXO as the cash banknotes that you have in your wallet, and inputs as the banknotes that you take from your wallet and use to pay for your groceries. Typically, you combine several banknotes to pay for things and if the total sum of your banknotes is more than the total amount you need to pay, you receive change. The same concept applies to the UTXO model, you receive change in the form of new UTXO for both transaction UTXO and fee UTXO.
 
-The more transactions you send, the more change you receive. Sometimes this creates dust UTXO (UTXO with very small value) that won't be enough to cover the fee and value you wish to transfer in a given transaction. Currently, the OMG Network supports only 4 output and 4 inputs, thus you might see the error.
+The more transactions you send, the more change you receive in a form of new UTXOs. Thus, when you see this error, the extension is trying to cover the transfer amount with more than 3 UTXOs. You need to merge some UTXOs so the extension can use less-than-3 UTXO to cover the amount. We are limited to 3 UTXOs since the 4th UTXO is reserved for the fee UTXO, and the OMG Network only supports 4 inputs.
 
-To solve this problem, you need to merge several UTXO to have a sufficient amount to cover your transaction costs. At the moment the extension doesn't merge dust UTXO automatically but you can do that in the web wallet as follows:
+Note, it is recommended to constantly merge all your UTXOs in your Plasma Wallet so you have the least amount of UTXO possible. The merge transactions are free because they benefit the network.
+
+At the moment the extension doesn't support merging automatically. However, you can do that in the Web Wallet as follows:
 
 1. Open the OMG Web Wallet and connect to the Ethereum account you're using to interact with the Community Points extension:
 
@@ -21,3 +23,5 @@ Note, you can select only 4 UTXO.
 3. Sign a transaction and wait for a few seconds. You'll receive a confirmation message if everything was successful:
 
 ![](https://i.imgur.com/91ZDET0.png)
+
+This problem will be fixed with the next release so users won't have to use a Web Wallet.
