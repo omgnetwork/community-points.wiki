@@ -75,6 +75,10 @@ After establishing the connection, you'll see the following application:
 
 ![](https://i.imgur.com/DFl1wMy.png)
 
+If you're using a Brave browser, you may have to enable MetaMask as your Web3 provider for using Dapps as follows: 
+
+![](https://i.imgur.com/TV7MofN.png)
+
 #### 4. Publish your mainnet ETH address.
 
 If you want to make your Reddit username available and searchable to others, you need to add it to the corresponding [subreddit thread](https://www.reddit.com/r/OMGnetwork/comments/i0hn9r/ox/) as follows:
