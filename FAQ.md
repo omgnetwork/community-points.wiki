@@ -25,3 +25,21 @@ Note, you can select only 4 UTXO.
 ![](https://i.imgur.com/91ZDET0.png)
 
 This problem will be fixed with the next release so users won't have to use a Web Wallet.
+
+### How does the extension operate while allowing the user to transact without paying any fees?
+
+To achieve this, we implemented a new architecture pattern called a fee relayer. It allows a user to initiate a relayed transaction, instead of a regular one. Such a transaction will use the user's UTXO(s) to cover the transferred value and fee relayer’s UTXOs to cover transaction fees.
+
+The user will just need to sign a composed transaction in their MetaMask. For a more detailed flow on relayed transactions, please check the [application flow](https://docs.omg.network/use-cases/community-points#application-flow) in our dev portal.
+
+### Are there any plans to maintain the extension after the end of the Reddit bake-off?
+
+We plan to maintain the extension regardless of the bake-off result. We might switch it over to testnet if it becomes more expensive to maintain the fee relayer server.
+
+### What happens if the vault of Fee Layer is out of OMG tokens?
+
+The user will receive a corresponding message in their browser. At the same time, the team that manages fee relayer will receive a notification to top up the address that covers users’ fees. The latter part can be automated for simplicity purposes.
+
+### Is it possible for other subreddits to use this tool?
+
+The current design supports multiple subreddits. You can download our client application and customize the Community Points for your own subreddit right now. With the current design, the moderator will need to create a subreddit thread so that users can post their addresses. You can follow the [Development section](https://github.com/omgnetwork/community-points/tree/master/client#development) and try yourself. Another option is to reach out to our team so that we can help with the onboarding process.
