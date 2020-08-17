@@ -15,35 +15,9 @@ You should use this guide if you need to accomplish one of the following goals:
 
 ### Reddit Wallet Setup
 
-Before you can interact with ROCK tokens, you need to install a Reddit Wallet browser extension that allows making transactions on the OMG Network.
+Before you can interact with ROCK tokens, you need to install a Reddit Wallet browser extension that allows making transactions on the OMG Network. You can install Reddit Wallet extension from the [Chrome Web Store](https://chrome.google.com/webstore/detail/reddit-wallet/ellnjimjphchoondnbgddjdodoackcfb/) as follows:
 
-To install the client, use the following steps:
-
-#### 1. Download the latest release of the wallet. 
-
-Due to time constraints, the demo application wasn't published on the Chrome Web Store, so you need to download and install the extension manually. You can find and download the latest release from [the official repository](https://github.com/omgnetwork/community-points/releases). The file needed will have `Release_RELEASE_VERSION_NAME.zip` name where `RELEASE_VERSION_NAME` is the name of the latest stable release (e.g. `v1.0.0`).
-
-![](https://i.imgur.com/EAZf4W0.png)
-
-#### 2. Enable developer mode.
-
-To install applications that haven't been published to the Chrome Web Store yet, you need to enable developer mode. First, go to the extensions settings:
-
-![](https://i.imgur.com/AGdQWrS.png)
-
-Then, toggle the `Developer mode` button as follows:
-
-![](https://i.imgur.com/ZzXMNr4.png)
-
-#### 3. Add application files.
-
-Each Chrome extension consists of a specific set of files (e.g. scripts, images, HTML files) that make the application running. Thus, to add the application manually, you need to add these files to your local extensions. You can drag and drop the files directly to your browser or click the `Load unpacked` button and select the folder with the downloaded unarchived files:
-
-![](https://i.imgur.com/mtDzAht.png)
-
-If everything is successful, you will see a new extension in your browser.
-
-![](https://i.imgur.com/zH5EQde.png)
+![](https://i.imgur.com/3v5nPT1.png)
 
 Note: You may want to pin the extension to your toolbar for easy access.
 
