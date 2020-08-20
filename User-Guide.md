@@ -35,7 +35,7 @@ There are two ways to open the Wallet Client:
 - Open the page settings with the right-click menu and select the `Reddit Wallet`.
 - Click the Wallet Client icon in the pinned extensions in the right corner of your browser.
 
-#### 3. Connect with the MataMask.
+#### 3. Connect with the MetaMask.
 
 When you open the wallet the first time, you'll be prompted to connect with the MetaMask. Click the `Connect` button in the opened popup as follows:
 
