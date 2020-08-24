@@ -17,7 +17,7 @@ You should use this guide if you need to accomplish one of the following goals:
 
 Before you can interact with ROCK tokens, you need to install a Reddit Wallet browser extension that allows making transactions on the OMG Network. You can install Reddit Wallet extension from the [Chrome Web Store](https://chrome.google.com/webstore/detail/reddit-wallet/ellnjimjphchoondnbgddjdodoackcfb/) as follows:
 
-![](https://i.imgur.com/3v5nPT1.png)
+![](https://i.imgur.com/Fh2GzK7.png)
 
 Note: You may want to pin the extension to your toolbar for easy access.
 
