@@ -13,9 +13,9 @@ You should use this guide if you need to accomplish one of the following goals:
 1. [Chrome](https://www.google.com/chrome/) or [Brave](https://brave.com/download/) browser.
 2. [MetaMask](https://docs.omg.network/3rd-party/metamask) extension.
 
-### Reddit Wallet Setup
+### Community Points Engine Setup
 
-Before you can interact with ROCK tokens, you need to install a Reddit Wallet browser extension that allows making transactions on the OMG Network. You can install Reddit Wallet extension from the [Chrome Web Store](https://chrome.google.com/webstore/detail/reddit-wallet/ellnjimjphchoondnbgddjdodoackcfb/) as follows:
+Before you can interact with ROCK tokens, you need to install a Community Points Engine browser extension that allows making transactions on the OMG Network. You can install Community Points Engine extension from the [Chrome Web Store](https://chrome.google.com/webstore/detail/reddit-wallet/ellnjimjphchoondnbgddjdodoackcfb/) as follows:
 
 ![](https://i.imgur.com/Fh2GzK7.png)
 
@@ -25,14 +25,14 @@ Note: You may want to pin the extension to your toolbar for easy access.
 
 #### 1. Open a subreddit that supports Reddit Community Points. 
 
-You can interact with ROCK only on supported subreddits. For this particular demo, these include: [`r/OMGnetwork`](https://www.reddit.com/r/OMGnetwork/). If a selected subreddit doesn't support ROCK, you will see the following message:
+You can interact with ROCK only on supported subreddits. For this particular demo, these include [`r/OMGnetwork`](https://www.reddit.com/r/OMGnetwork/). If a selected subreddit doesn't support ROCK, you will see the following message:
 
 ![](https://i.imgur.com/UIdT8jY.png)
 
 #### 2. Open the Wallet Client.
 
 There are two ways to open the Wallet Client:
-- Open the page settings with the right-click menu and select the `Reddit Wallet`.
+- Open the page settings with the right-click menu and select the `Community Points Engine`.
 - Click the Wallet Client icon in the pinned extensions in the right corner of your browser.
 
 #### 3. Connect with the MetaMask.
